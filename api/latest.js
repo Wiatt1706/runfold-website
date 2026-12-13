@@ -81,11 +81,12 @@ module.exports = async function handler(req, res) {
   try {
     const manifest = await read(downloads + '/latest/download/latest.json')
     if (valid(manifest)) {
-      // Some checkouts resolve an annotated tag to a commit subject instead of its notes.
-      if (!cleanNotes(manifest.notes)) {
+      // A checkout may flatten an annotated tag to a single commit subject.
+      // Use the edited release text for that exact tag without mixing asset versions.
+      if (!cleanNotes(manifest.notes).includes('\n')) {
         try {
           const rel = await read('https://api.github.com/repos/' + repo + '/releases/tags/' + manifest.tag, 1700)
-          if (rel?.tag_name === manifest.tag) manifest.notes = rel.body
+          if (rel?.tag_name === manifest.tag && cleanNotes(rel.body)) manifest.notes = rel.body
         } catch {
           // Release notes are optional. Keep the verified download pair available.
         }

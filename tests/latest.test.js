@@ -8,7 +8,7 @@ function asset(filename) {
   return { filename, url: prefix + filename, size_bytes: 123, sha256: 'e'.repeat(64) }
 }
 const manifest = {
-  version: '2.11.0', tag: 'v2.11.0', notes: 'Release notes',
+  version: '2.11.0', tag: 'v2.11.0', notes: '更新说明\n\nRelease notes',
   windows: asset('AutoForge-Studio-Setup-2.11.0.exe'),
   android: asset('Runfold-Mobile-2.11.0.apk'),
 }
@@ -57,6 +57,15 @@ test('keeps downloads when the optional notes request times out', async t => {
   const { data } = await query(t, { ...manifest, notes: 'chore(build): test' })
   assert.ok(data.ready)
   assert.doesNotMatch(data.notes, /chore/)
+})
+test('uses an edited release body instead of a plain single-line commit subject', async t => {
+  const { data } = await query(t, { ...manifest, notes: 'Unify Runfold branding' }, release)
+  assert.equal(data.notes, release.body)
+  assert.deepEqual(data.windows, manifest.windows)
+})
+test('keeps original notes if the published text belongs to another tag', async t => {
+  const { data } = await query(t, { ...manifest, notes: 'Original' }, { ...release, tag_name: 'v2.10.0' })
+  assert.equal(data.notes, 'Original')
 })
 for (const [key, value] of Object.entries({
   url: 'https://example.org/app.apk', size_bytes: 0, sha256: 'invalid', filename: 'old.apk',
