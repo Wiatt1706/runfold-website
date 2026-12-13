@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f3f7ff">
   <title>Runfold — Desktop and browser automation</title>
-  <meta name="description" content="Describe a workflow or record a task on Windows. Review each step, schedule repeat runs and approve decisions from your phone.">
+  <meta name="description" content="Describe a workflow or record a task on Windows. Schedule it, then step in from your phone when a run needs your attention.">
   <link rel="icon" href="./favicon.svg?v=runfold">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./site.js"></script>
+  <script defer src="./demo.js"></script>
 </head>
 <body>
 <header>
   <nav aria-label="Runfold">
     <a class="brand" href="#"><img alt="" src="./favicon.svg?v=runfold" width="36" height="36">Runfold</a>
     <div class="links">
-      <a href="#studio" data-zh="产品预览">Product</a>
+      <a href="#studio" data-zh="产品体验">Try Runfold</a>
       <a href="#workflows" data-zh="应用场景">Use cases</a>
       <a href="#faq" data-zh="常见问题">FAQ</a>
       <a href="https://github.com/Wiatt1706/autoforge-studio">GitHub ↗</a>
@@ -26,26 +27,61 @@
 </header>
 <main>
   <section class="hero">
-    <div class="eyebrow" data-zh="桌面与网页自动化">DESKTOP &amp; BROWSER AUTOMATION</div>
-    <h1><span data-zh="说一遍，">Describe it once.</span><br><em data-zh="交给流程反复做。">Run it on repeat.</em></h1>
-    <p data-zh="用自然语言描述任务，或录下电脑操作。检查每个步骤，设定执行时间，在手机上确认重要决定。">Turn a conversation or a screen recording into an editable workflow. Schedule it on Windows and approve decisions from your phone.</p>
-    <div class="actions">
-      <a class="btn" data-os="windows" href="#download">
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 0H9V9H0ZM11 0H20V9H11ZM0 11H9V20H0ZM11 11H20V20H11Z"/></svg>
-        <span data-zh="下载 Windows 版">Download for Windows</span>
-      </a>
-      <a class="btn light" href="#studio" data-zh="探索产品 ↓">Explore the app ↓</a>
+    <div class="intro">
+      <div class="eyebrow" data-zh="桌面与网页自动化">DESKTOP &amp; BROWSER AUTOMATION</div>
+      <h1><span data-zh="描述一次，">Describe it once.</span><br><em data-zh="让电脑重复做。">Run it on repeat.</em></h1>
+      <p data-zh="描述任务或录下操作，让流程定时运行。遇到需要确认的步骤，用手机接管，处理后继续。">Describe a task or record your actions on Windows. Schedule the workflow, then take over from your phone when a step needs your attention.</p>
+      <div class="actions">
+        <a class="btn" data-os="windows" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 0H9V9H0ZM11 0H20V9H11ZM0 11H9V20H0ZM11 11H20V20H11Z"/></svg>
+          <span data-zh="下载 Windows 版">Download for Windows</span>
+        </a>
+        <a class="btn light" href="#studio" id="try" data-zh="体验悬浮鼠标 ↓">Try the mouse ↓</a>
+      </div>
     </div>
     <div id="studio" class="viewer">
       <div class="tabs" role="group" aria-label="Product">
-        <button data-view="studio" aria-pressed="true" data-zh="首页">Home</button>
+        <button data-view="remote" aria-pressed="true" data-zh="远程桌面">Remote</button>
+        <button data-view="studio" aria-pressed="false" data-zh="首页">Home</button>
         <button data-view="chat" aria-pressed="false" data-zh="对话编排">AI chat</button>
         <button data-view="recorder" aria-pressed="false" data-zh="录制">Recorder</button>
         <button data-view="schedules" aria-pressed="false" data-zh="定时">Schedules</button>
-        <button data-view="companion" aria-pressed="false" data-zh="手机">Mobile</button>
       </div>
       <div class="stage" data-view="studio">
-        <a id="zoom" href="./studio.webp"><img id="preview" src="./studio.webp" alt="Runfold" width="1860" height="1275" fetchpriority="high"></a>
+        <div id="remote" hidden>
+          <div class="demo-bar">
+            <span class="demo-mode" data-zh="本地演示 · 不连接电脑">Local demo · No connection</span>
+            <div class="demo-tools">
+              <button id="scale" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg><span>1×</span></button>
+              <button id="reset" data-zh="复位">Reset</button>
+            </div>
+          </div>
+          <div id="screen">
+            <img id="desktop" fetchpriority="high" alt="" draggable="false" width="1860" height="1275">
+            <div id="mouse">
+              <svg class="pointer" aria-hidden="true" width="25" height="31" viewBox="0 0 25 31">
+                <path d="M0 0 L22 16.5 L12.4 17.6 L18 28 L12.8 30.3 L7.7 19.5 L.6 26 Z" fill="#101c37" stroke="white" stroke-width="1.9" stroke-linejoin="round"/>
+              </svg>
+              <button id="fine" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M1 12h6m10 0h6M12 1v6m0 10v6"/></svg></button>
+              <button id="left" class="arc">
+                <svg viewBox="0 0 44 92" aria-hidden="true"><path d="M26 18 Q6 46 26 74" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round"/></svg>
+                <span data-zh="左">L</span>
+              </button>
+              <button id="right" class="arc">
+                <svg viewBox="0 0 44 92" aria-hidden="true"><path d="M26 18 Q6 46 26 74" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round"/></svg>
+                <span data-zh="右">R</span>
+              </button>
+              <button id="move"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20m-3-17 3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg></button>
+              <button id="wheel"><i></i></button>
+            </div>
+          </div>
+          <div class="demo-caption">
+            <span data-zh="拖动圆心移动鼠标，点两侧试试左右键。">Drag the center to move. Try the left and right buttons.</span>
+            <output id="feedback" aria-live="polite"></output>
+          </div>
+        </div>
+        <a id="zoom" href="./studio.webp"><img id="preview" alt="Runfold" width="1860" height="1275" fetchpriority="high"></a>
+        <noscript><img src="./studio.webp" alt="Runfold Studio"></noscript>
         <p id="description" aria-live="polite"></p>
       </div>
     </div>
@@ -55,7 +91,7 @@
     <h2 data-zh="从每天都在做的事开始。">Start with a task you do every day.</h2>
     <div class="cases">
       <article><span>01</span><h3 data-zh="订单日报">Daily reports</h3><p data-zh="定时打开订单页，提取当天数据，用脚本汇总并保存到本地。">Open the orders page on a schedule, extract the day’s data and save a summary with a script.</p></article>
-      <article><span>02</span><h3 data-zh="库存巡检">Stock checks</h3><p data-zh="检查每件商品的余量，低于阈值时暂停，等你在手机上确认。">Check each item against a threshold. Pause for approval on your phone when stock runs low.</p></article>
+      <article><span>02</span><h3 data-zh="异常接管">Remote handoff</h3><p data-zh="设置登录弹窗检测。命中时暂停，在手机上手动处理，复查登录状态后再继续。">Pause when a configured sign-in prompt appears. Resolve it on your phone and recheck the page before resuming.</p></article>
       <article><span>03</span><h3 data-zh="发票归档">Invoice filing</h3><p data-zh="下载发票，用 OCR 读取日期和编号，再按月份整理文件。">Download invoices, read dates and numbers with OCR, then organize the files by month.</p></article>
     </div>
   </section>
@@ -64,7 +100,7 @@
     <div class="packages">
       <article><h3 data-zh="Windows 工作台">Windows Studio</h3><p data-zh="在 64 位 Windows 上编辑、录制和运行流程。">Build, record and run workflows on 64-bit Windows.</p>
         <a class="btn" data-os="windows" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" data-zh="前往 GitHub 下载 ↗">Get it on GitHub ↗</a></article>
-      <article><h3 data-zh="Android 伴侣">Android Companion</h3><p data-zh="与电脑配对，查看状态并处理审批。">Pair with your PC to monitor runs and approve requests.</p>
+      <article><h3 data-zh="Android 移动工作台">Runfold for Android</h3><p data-zh="查看任务、处理审批，或主动连接已授权的电脑。">Monitor runs, approve requests, or connect directly to a paired PC.</p>
         <a class="btn" data-os="android" href="https://github.com/Wiatt1706/autoforge-studio/releases/latest" data-zh="前往 GitHub 下载 ↗">Get it on GitHub ↗</a></article>
     </div>
     <details id="release" hidden><summary data-zh="版本更新">Release notes</summary><p></p></details>
@@ -72,7 +108,8 @@
   <section id="faq" class="wrap">
     <h2 data-zh="常见问题">Common questions</h2>
     <details><summary data-zh="使用前需要配置 AI 吗？">Do I need an AI model?</summary><p data-zh="录制和手动编排不需要模型。复杂自然语言任务需要在设置中连接模型。生成的步骤须由你确认后运行。">Recording and manual editing work without a model. Connect a model in Settings for complex requests. You review the steps before running them.</p></details>
-    <details><summary data-zh="怎样连接手机？">How do I connect my phone?</summary><p data-zh="手机与电脑接入同一网络，打开工作台右上角的手机图标，使用伴侣或浏览器扫码。电脑需保持运行，请勿分享配对链接。">On the same network, select the phone icon in Studio and scan the code with the companion app or a mobile browser. Keep your PC running and your pairing link private.</p></details>
+    <details><summary data-zh="怎样从手机接管电脑？">How can I control my PC?</summary><p data-zh="在电脑上打开「连接手机」，设置访问口令并用移动工作台扫连接码。再选择允许的操作，生成桌面授权码，用自己的手机扫描并确认。授权覆盖整个主屏幕，可在电脑上撤销。旧版仅授权文字输入的设备如需组合键，请更新两端，撤销旧授权并勾选「键盘输入」重新配对。">Open Connect phone in Studio, set a passcode and scan the connection code. Choose permissions, generate a desktop pairing code and confirm it on your phone. Access covers the entire primary screen. You can revoke it on your PC. For shortcuts on an older text-only pairing, update both devices and pair again with keyboard access enabled.</p></details>
+    <details><summary data-zh="手机用 4G 或 5G 能连接吗？">Can I connect over mobile data?</summary><p data-zh="在电脑上选择跨网连接，等公网地址验证通过再扫码。电脑需要保持运行。如果能打开工作台却没有桌面画面，部分网络需要配置 TURN 视频中继，也可以先切回同一 Wi-Fi。">Select cross-network access and wait for the address check before scanning. Keep the PC running. If Studio loads without video, your network may require a TURN relay. You can also try the same Wi-Fi network as your PC.</p></details>
     <details><summary data-zh="能继续使用旧流程吗？">Can I keep my existing workflows?</summary><p data-zh="工作台沿用原数据目录。用相同 Windows 账户升级，安装包文件名保留 AutoForge。升级前建议备份重要流程。">Use the same Windows account to keep the existing data directory. Installer filenames still use AutoForge. Back up important workflows before upgrading.</p></details>
     <details><summary data-zh="如何停止运行？">How do I stop a run?</summary><p data-zh="按默认急停键 F12，或在已连接的手机上点「急停」。">Press F12, the default stop key, or tap Stop on your connected phone.</p></details>
   </section>

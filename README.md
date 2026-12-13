@@ -1,19 +1,15 @@
-# Runfold Studio — Official Website
+# Runfold Studio 官网
 
-Runfold Studio 官方产品网站（静态网页与版本查询接口，零构建依赖，支持 Vercel 全球 Edge 秒级部署）。
+[访问官网](https://autoforge-studio-website.vercel.app) · [主仓库](https://github.com/Wiatt1706/autoforge-studio) · [正式版本](https://github.com/Wiatt1706/autoforge-studio/releases/latest)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Wiatt1706/autoforge-studio-website)
+页面支持中文和英文，可用 `?lang=zh`、`?lang=en` 切换。首页的悬浮鼠标只操作本地截图。拖动圆心或按方向键移动，点准星切换精细模式，滑动滚轮预览滚屏。演示不连接电脑。
 
-## 自动同步最新双端安装包（零手动维护）
+## 下载与更新
 
-官网页面在访问时会自动请求主仓库 `Wiatt1706/autoforge-studio` 的 **GitHub Releases API**，自动完成：
-- 更新最新版本号、发布日期与更新日志；
-- 将下载按钮直接绑定到最新的 `AutoForge-Studio-Setup-X.Y.Z.exe`（Windows 安装包）与 `AutoForge-Companion-X.Y.Z.apk`（Android 伴侣安装包）。
+网站和客户端通过 `/api/latest` 查询当前版本。接口先读取 GitHub Release 的 `latest.json`，检查版本、标签、文件名、下载地址、文件大小与 SHA-256 格式。Windows 安装包命名为 `AutoForge-Studio-Setup-X.Y.Z.exe`，Android 移动工作台命名为 `Runfold-Mobile-X.Y.Z.apk`。
 
-> 只要主仓库通过 `.\scripts\release.ps1 -Version X.Y.Z -Push` 推送新版本标签，GitHub Actions 构建完双端安装包后，官网下载链接与已安装客户端的弹窗更新都会自动切换到最新版，**无需再手动修改官网代码**。
+若清单中的更新说明是自动生成的提交标题，接口会查询同一标签的正式说明。若清单缺失或内容不完整，则用 GitHub Releases API 的资源信息重建。两个来源都无法提供完整安装包时，页面保留 GitHub 下载入口。
 
-## 一键部署到 Vercel
+## 开发与部署
 
-1. 访问 [vercel.com/new](https://vercel.com/new) 并登录你的 GitHub 账号；
-2. 导入仓库 `Wiatt1706/autoforge-studio-website`；
-3. Framework Preset 保持 **Other**，Root Directory 保持 `.`，点击 **Deploy**（约 15 秒全球上线 HTTPS 域名，后续 `git push` 自动更新）。
+使用 Node.js 20 或更高版本运行 `node --test tests/latest.test.js`。直接打开 `index.html` 可预览静态内容。完整功能使用 Vercel 部署，框架选择 Other，根目录为仓库根目录，无需构建命令。推送到 main 后检查生产站点的两种语言及版本接口。

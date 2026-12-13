@@ -1,17 +1,22 @@
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*')
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
   if (req.method === 'OPTIONS') {
     return res.status(200).end()
   }
 
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD, OPTIONS')
+    return res.status(405).end()
+  }
+
   const repo = 'Wiatt1706/autoforge-studio'
-  const cleanNotes = (raw, ver) => {
+  const cleanNotes = raw => {
     const t = String(raw || '').trim()
     // Never expose raw conventional git commit subjects like "fix(ci): ..." on public product surfaces
     if (!t || /^(fix|feat|chore|refactor|docs|ci|build|style|test)(\([^)]+\))?:/i.test(t)) {
-      return `Runfold Studio v${ver} 已发布。`
+      return ''
     }
     return t
   }
@@ -38,78 +43,84 @@ module.exports = async function handler(req, res) {
     },
   }
 
-  // 1. Primary: direct GitHub Releases latest.json asset (CDN-served, zero API rate limit)
-  try {
-    const r = await fetch(`https://github.com/${repo}/releases/latest/download/latest.json`, {
-      redirect: 'follow',
-      headers: { 'User-Agent': 'Runfold-Website/2.9' },
+  // Publish a matched pair only. Desktop and mobile updaters also read this endpoint.
+  const downloads = 'https://github.com/' + repo + '/releases'
+  function valid(data) {
+    if (!data || !/^\d+\.\d+\.\d+$/.test(data.version) || data.tag !== 'v' + data.version) return false
+    const check = (asset, name) => asset?.filename === name &&
+      asset.url === downloads + '/download/' + data.tag + '/' + name &&
+      Number.isSafeInteger(asset.size_bytes) && asset.size_bytes > 0 &&
+      typeof asset.sha256 === 'string' && /^[0-9a-f]{64}$/i.test(asset.sha256)
+    return check(data.windows, 'AutoForge-Studio-Setup-' + data.version + '.exe') &&
+      check(data.android, 'Runfold-Mobile-' + data.version + '.apk')
+  }
+  function publish(data, source) {
+    res.setHeader('Cache-Control', 'public, s-maxage=90, stale-while-revalidate=300')
+    return res.status(200).json({
+      version: data.version,
+      tag: data.tag,
+      released_at: data.released_at || '',
+      notes: cleanNotes(data.notes) || `Runfold Studio v${data.version} 已发布。\n\nRunfold Studio v${data.version} is available.`,
+      mandatory: data.mandatory === true,
+      release_page: downloads + '/tag/' + data.tag,
+      windows: data.windows,
+      android: data.android,
+      ready: true,
+      source,
     })
-    if (r.ok) {
-      const data = await r.json()
-      if (data && data.version) {
-        const ver = String(data.version).replace(/^[vV]/, '')
-        res.setHeader('Cache-Control', 'public, s-maxage=90, stale-while-revalidate=300')
-        return res.status(200).json({
-          ...data,
-          version: ver,
-          notes: cleanNotes(data.notes, ver),
-          release_page: data.release_page || `https://github.com/${repo}/releases/tag/${data.tag || 'v' + ver}`,
-          ready: true,
-          source: 'latest.json',
-        })
-      }
-    }
-  } catch {
-    // fallback below
+  }
+  async function read(url, timeout = 4000) {
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(timeout),
+      headers: { 'User-Agent': 'Runfold-Website', Accept: 'application/json' },
+    })
+    if (response.ok) return response.json()
   }
 
-  // 2. Fallback: GitHub Releases REST API from clean Vercel cloud IP
   try {
-    const r = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        'User-Agent': 'Runfold-Website/2.9',
-      },
-    })
-    if (r.ok) {
-      const rel = await r.json()
-      const tag = String(rel.tag_name || '').trim()
-      const version = tag.replace(/^[vV]/, '')
-      const assets = Array.isArray(rel.assets) ? rel.assets : []
-      const win = assets.find((a) => /\.exe$/i.test(a.name || ''))
-      const apk = assets.find((a) => /\.apk$/i.test(a.name || ''))
-      if (version) {
-        res.setHeader('Cache-Control', 'public, s-maxage=90, stale-while-revalidate=300')
-        return res.status(200).json({
-          version,
-          tag,
-          released_at: rel.published_at || '',
-          notes: cleanNotes(rel.body, version),
-          mandatory: false,
-          release_page: rel.html_url || `https://github.com/${repo}/releases/latest`,
-          ready: Boolean(win && apk),
-          source: 'github_api',
-          windows: win
-            ? {
-                filename: win.name,
-                url: win.browser_download_url,
-                sha256: (win.digest || '').replace(/^sha256:/, ''),
-                size_bytes: win.size || 0,
-              }
-            : fallback.windows,
-          android: apk
-            ? {
-                filename: apk.name,
-                url: apk.browser_download_url,
-                sha256: (apk.digest || '').replace(/^sha256:/, ''),
-                size_bytes: apk.size || 0,
-              }
-            : fallback.android,
-        })
+    const manifest = await read(downloads + '/latest/download/latest.json')
+    if (valid(manifest)) {
+      // Some checkouts resolve an annotated tag to a commit subject instead of its notes.
+      if (!cleanNotes(manifest.notes)) {
+        try {
+          const rel = await read('https://api.github.com/repos/' + repo + '/releases/tags/' + manifest.tag, 1700)
+          if (rel?.tag_name === manifest.tag) manifest.notes = rel.body
+        } catch {
+          // Release notes are optional. Keep the verified download pair available.
+        }
       }
+      return publish(manifest, 'latest.json')
     }
   } catch {
-    // fallback cleanly
+    // Reconstruct a complete manifest from the release if the CDN is unavailable.
+  }
+
+  try {
+    const rel = await read('https://api.github.com/repos/' + repo + '/releases/latest')
+    if (rel && !rel.draft && !rel.prerelease && Array.isArray(rel.assets)) {
+      const version = String(rel.tag_name || '').replace(/^v/, '')
+      const asset = name => {
+        const item = rel.assets.find(a => a.name === name)
+        if (!item) return null
+        return {
+          filename: name,
+          url: item.browser_download_url,
+          sha256: (item.digest || '').replace(/^sha256:/, ''),
+          size_bytes: item.size,
+        }
+      }
+      const data = {
+        version,
+        tag: rel.tag_name,
+        released_at: rel.published_at,
+        notes: rel.body,
+        windows: asset('AutoForge-Studio-Setup-' + version + '.exe'),
+        android: asset('Runfold-Mobile-' + version + '.apk'),
+      }
+      if (valid(data)) return publish(data, 'github_api')
+    }
+  } catch {
+    // Keep working links to Releases while both upstreams are unavailable.
   }
 
   res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60')
