@@ -61,8 +61,9 @@ async function syncRelease() {
   for (const button of document.querySelectorAll('[data-os]')) {
     const os = button.dataset.os
     const asset = data[os]
-    const prefix = 'https://github.com/Wiatt1706/autoforge-studio/releases/download/' + version + '/'
-    const name = os === 'android' ? 'Runfold-Mobile-' + data.version + '.apk' : 'AutoForge-Studio-Setup-' + data.version + '.exe'
+    const prefix = 'https://github.com/Wiatt1706/runfold/releases/download/' + version + '/'
+    const win = asset?.filename === 'AutoForge-Studio-Setup-' + data.version + '.exe' ? 'AutoForge-Studio-Setup-' : 'Runfold-Setup-'
+    const name = os === 'android' ? 'Runfold-Mobile-' + data.version + '.apk' : win + data.version + '.exe'
     if (asset?.url !== prefix + name) continue
     button.href = asset.url
     if (button.closest('.packages')) {

@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).end()
   }
 
-  const repo = 'Wiatt1706/autoforge-studio'
+  const repo = 'Wiatt1706/runfold'
   const cleanNotes = raw => {
     const t = String(raw || '').trim()
     // Never expose raw conventional git commit subjects like "fix(ci): ..." on public product surfaces
@@ -51,7 +51,8 @@ module.exports = async function handler(req, res) {
       asset.url === downloads + '/download/' + data.tag + '/' + name &&
       Number.isSafeInteger(asset.size_bytes) && asset.size_bytes > 0 &&
       typeof asset.sha256 === 'string' && /^[0-9a-f]{64}$/i.test(asset.sha256)
-    return check(data.windows, 'AutoForge-Studio-Setup-' + data.version + '.exe') &&
+    return (check(data.windows, 'Runfold-Setup-' + data.version + '.exe') ||
+      check(data.windows, 'AutoForge-Studio-Setup-' + data.version + '.exe')) &&
       check(data.android, 'Runfold-Mobile-' + data.version + '.apk')
   }
   function publish(data, source) {
@@ -60,7 +61,7 @@ module.exports = async function handler(req, res) {
       version: data.version,
       tag: data.tag,
       released_at: data.released_at || '',
-      notes: cleanNotes(data.notes) || `Runfold Studio v${data.version} 已发布。\n\nRunfold Studio v${data.version} is available.`,
+      notes: cleanNotes(data.notes) || `Runfold v${data.version} 已发布。\n\nRunfold v${data.version} is available.`,
       mandatory: data.mandatory === true,
       release_page: downloads + '/tag/' + data.tag,
       windows: data.windows,
@@ -114,7 +115,7 @@ module.exports = async function handler(req, res) {
         tag: rel.tag_name,
         released_at: rel.published_at,
         notes: rel.body,
-        windows: asset('AutoForge-Studio-Setup-' + version + '.exe'),
+        windows: asset('Runfold-Setup-' + version + '.exe') || asset('AutoForge-Studio-Setup-' + version + '.exe'),
         android: asset('Runfold-Mobile-' + version + '.apk'),
       }
       if (valid(data)) return publish(data, 'github_api')

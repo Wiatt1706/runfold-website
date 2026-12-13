@@ -2,7 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const handler = require('../api/latest')
 
-const repo = 'Wiatt1706/autoforge-studio'
+const repo = 'Wiatt1706/runfold'
 const prefix = 'https://github.com/' + repo + '/releases/download/v2.11.0/'
 function asset(filename) {
   return { filename, url: prefix + filename, size_bytes: 123, sha256: 'e'.repeat(64) }
@@ -76,4 +76,12 @@ test('falls back to public links on an outage', async t => {
   const { data } = await query(t)
   assert.equal(data.ready, false)
   assert.ok(data.android.url.endsWith('/releases/latest'))
+})
+
+test('publishes Runfold installers from the renamed repository', async t => {
+  const windows = asset('Runfold-Setup-2.11.0.exe')
+  const { data, calls } = await query(t, { ...manifest, windows })
+  assert.equal(data.ready, true)
+  assert.deepEqual(data.windows, windows)
+  assert.equal(calls[0], 'https://github.com/Wiatt1706/runfold/releases/latest/download/latest.json')
 })
