@@ -16,6 +16,33 @@ document.querySelector('#language').onclick = () => {
   location.replace(url)
 }
 
+const menu = document.querySelector('#menu')
+const links = document.querySelector('#links')
+menu.setAttribute('aria-label', zh ? '导航菜单' : 'Navigation menu')
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open))
+  links.classList.toggle('open', open)
+}
+menu.onclick = () => setMenu(!links.classList.contains('open'))
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false)
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && links.classList.contains('open')) {
+    setMenu(false)
+    menu.focus()
+  }
+})
+document.querySelector('nav').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false)
+})
+const companion = document.querySelector('#companion')
+companion.src = zh ? './companion-zh.webp' : './companion.webp'
+if (zh) {
+  companion.alt = 'Runfold 手机总控台'
+  document.querySelector('.tabs').setAttribute('aria-label', '产品体验')
+}
+
 // Offer the native package first on Android. Both packages remain under Download.
 if (/Android/i.test(navigator.userAgent)) {
   const primary = document.querySelector('.intro [data-os]')
@@ -48,7 +75,10 @@ function show(view) {
   document.querySelector('#description').textContent = description
 }
 buttons.forEach(b => b.onclick = () => show(b.dataset.view))
-document.querySelector('#try').onclick = () => show('remote')
+document.querySelector('#try').onclick = () => {
+  show('remote')
+  document.querySelector('#move').focus({ preventScroll: true })
+}
 show('remote')
 
 async function syncRelease() {
@@ -80,3 +110,29 @@ async function syncRelease() {
   }
 }
 if (location.protocol === 'https:') syncRelease().catch(() => { /* Static links lead to the latest GitHub release. */ })
+
+// Commercial purchase URLs: paste your Xianyu item links (zh) and Creem/Lemon Squeezy checkout links (en) once published.
+const PURCHASE_LINKS = {
+  zh: { pro: '', ultra: '' },
+  en: { pro: '', ultra: '' },
+}
+const buyHint = document.querySelector('#buy-hint')
+document.querySelectorAll('[data-buy]').forEach(btn => {
+  const tier = btn.dataset.buy
+  const url = PURCHASE_LINKS[zh ? 'zh' : 'en']?.[tier]
+  if (url) {
+    btn.href = url
+    btn.target = '_blank'
+    btn.rel = 'noreferrer'
+  } else {
+    btn.onclick = (e) => {
+      e.preventDefault()
+      if (buyHint) {
+        buyHint.textContent = zh
+          ? '请先在下方下载免费版体验！获取 Pro / Ultra 激活码可前往闲鱼搜索「Runfold 官方加速卡」或联系作者获取，激活后在电脑端「连接手机 → 输入卡密激活」立即生效。'
+          : 'Download the free edition below to try Runfold first. Global Pro/Ultra checkout is launching soon — watch GitHub Releases or open an issue to request an early license key.'
+        buyHint.scrollIntoView({ block: 'center' })
+      }
+    }
+  }
+})

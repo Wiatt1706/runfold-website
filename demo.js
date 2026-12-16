@@ -30,6 +30,7 @@
   function setPrecision(enabled) {
     precision = enabled
     fine.setAttribute('aria-pressed', String(enabled))
+    mouse.classList.toggle('precise', enabled)
     if (enabled) say('Precision on', '精细模式已开启')
     else say('Normal speed', '普通移动')
   }
@@ -46,7 +47,8 @@
   function reset() {
     if (!frame.clientWidth) return
     drag = null
-    place(frame.clientWidth * .59, frame.clientHeight * .45)
+    mouse.classList.remove('dragging')
+    place(frame.clientWidth * .61, frame.clientHeight * .44)
     setPrecision(false)
     setZoom(false)
     image.style.objectPosition = ''
@@ -62,6 +64,7 @@
     btn.onpointerdown = e => {
       if (drag || e.button !== 0) return
       btn.setPointerCapture(e.pointerId)
+      mouse.classList.add('dragging')
       drag = { id: e.pointerId, x, y, startX: e.clientX, startY: e.clientY, moved: false }
     }
     btn.onpointermove = e => {
@@ -90,8 +93,14 @@
       if (drag?.id !== e.pointerId) return
       if (!drag.moved) tap()
       drag = null
+      mouse.classList.remove('dragging')
     }
-    btn.onlostpointercapture = e => { if (e.pointerId === drag?.id) drag = null }
+    btn.onlostpointercapture = e => {
+      if (e.pointerId === drag?.id) {
+        drag = null
+        mouse.classList.remove('dragging')
+      }
+    }
     btn.onclick = e => { if (!e.detail) tap() }
   }
   move.onkeydown = e => {

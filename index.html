@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f3f7ff">
+  <meta name="theme-color" content="#ffffff">
   <title>Runfold — Desktop and browser automation</title>
   <meta name="description" content="Describe a workflow or record a task on Windows. Schedule it, then step in from your phone when a run needs your attention.">
   <link rel="canonical" href="https://runfold.top/">
-  <link rel="icon" href="./favicon.svg?v=runfold">
+  <link rel="icon" href="./favicon.svg?v=pleat05">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./site.js"></script>
   <script defer src="./demo.js"></script>
@@ -15,29 +15,33 @@
 <body>
 <header>
   <nav aria-label="Runfold">
-    <a class="brand" href="#"><img alt="" src="./favicon.svg?v=runfold" width="36" height="36">Runfold</a>
-    <div class="links">
+    <a class="brand" href="#"><img alt="Runfold" src="./signature.svg" width="140" height="25"></a>
+    <div class="links" id="links">
       <a href="#studio" data-zh="产品体验">Try Runfold</a>
       <a href="#workflows" data-zh="应用场景">Use cases</a>
+      <a href="#mobile" data-zh="手机端">Mobile</a>
+      <a href="#pricing" data-zh="方案与价格">Pricing</a>
       <a href="#faq" data-zh="常见问题">FAQ</a>
       <a href="https://github.com/Wiatt1706/runfold">GitHub ↗</a>
     </div>
     <div class="tools"><button id="language" data-zh="EN">中文</button>
-    <a class="btn" href="#download" data-zh="下载 ↓">Download ↓</a></div>
+    <a class="btn" href="#download" data-zh="下载">Download</a>
+      <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+    </div>
   </nav>
 </header>
 <main>
   <section class="hero">
     <div class="intro">
       <div class="eyebrow" data-zh="桌面与网页自动化">DESKTOP &amp; BROWSER AUTOMATION</div>
-      <h1><span data-zh="描述一次，">Describe it once.</span><br><em data-zh="让电脑重复做。">Run it on repeat.</em></h1>
-      <p data-zh="描述任务或录下操作，让流程定时运行。遇到需要确认的步骤，用手机接管，处理后继续。">Describe a task or record your actions on Windows. Schedule the workflow, then take over from your phone when a step needs your attention.</p>
+      <h1><span data-zh="描述一次，">Describe it once.</span><br><em data-zh="交给电脑执行。">Run it on repeat.</em></h1>
+      <p data-zh="描述任务或录下操作，让电脑按计划执行。需要确认时，在手机上接手，处理完再继续。">Describe a task or record your steps on Windows. Set a schedule and step in from your phone when needed.</p>
       <div class="actions">
         <a class="btn" data-os="windows" href="https://github.com/Wiatt1706/runfold/releases/latest">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 0H9V9H0ZM11 0H20V9H11ZM0 11H9V20H0ZM11 11H20V20H11Z"/></svg>
           <span data-zh="下载 Windows 版">Download for Windows</span>
         </a>
-        <a class="btn light" href="#studio" id="try" data-zh="体验悬浮鼠标 ↓">Try the mouse ↓</a>
+        <a class="btn light" href="#studio" id="try"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 7-7 3-3 7z"/></svg><span data-zh="体验悬浮鼠标">Try the mouse</span></a>
       </div>
     </div>
     <div id="studio" class="viewer">
@@ -58,22 +62,18 @@
             </div>
           </div>
           <div id="screen">
-            <img id="desktop" fetchpriority="high" alt="" draggable="false" width="1860" height="1275">
+            <img id="desktop" fetchpriority="high" alt="" draggable="false" width="1920" height="1200">
             <div id="mouse">
-              <svg class="pointer" aria-hidden="true" width="25" height="31" viewBox="0 0 25 31">
-                <path d="M0 0 L22 16.5 L12.4 17.6 L18 28 L12.8 30.3 L7.7 19.5 L.6 26 Z" fill="#101c37" stroke="white" stroke-width="1.9" stroke-linejoin="round"/>
+              <svg class="pointer" aria-hidden="true" width="18" height="26" viewBox="1.5 1.5 18 26">
+                <path d="M1.5 1.5L16.35 16.2Q16.92 16.75 16.75 17.75L15.65 24.1Q15.5 25 14.66 24.55L11.1 22.58Q10.37 22.17 10.08 21.35L6.85 12.5 7.2 19.26Q7.25 19.98 6.57 19.6L4.91 18.68Q4.17 18.27 4.02 17.35Z" fill="#06080d" stroke="white" stroke-width="2.48" stroke-linejoin="round" paint-order="stroke"/>
               </svg>
-              <button id="fine" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M1 12h6m10 0h6M12 1v6m0 10v6"/></svg></button>
-              <button id="left" class="arc">
-                <svg viewBox="0 0 44 92" aria-hidden="true"><path d="M26 18 Q6 46 26 74" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round"/></svg>
-                <span data-zh="左">L</span>
-              </button>
-              <button id="right" class="arc">
-                <svg viewBox="0 0 44 92" aria-hidden="true"><path d="M26 18 Q6 46 26 74" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round"/></svg>
-                <span data-zh="右">R</span>
-              </button>
-              <button id="move"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20m-3-17 3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg></button>
-              <button id="wheel"><i></i></button>
+              <div class="disc">
+                <button id="fine" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M1 12h6m10 0h6M12 1v6m0 10v6"/></svg></button>
+                <button id="left" data-zh="左">L</button>
+                <button id="right" data-zh="右">R</button>
+                <button id="move"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.35 3.2Q23.48 2.94 22.74 3.86L11.4 18.22Q10.98 18.75 10.24 18.9L1.81 20.73Q.87 20.96 1.3 20.06L3.6 15.28Q3.88 14.67 4.58 14.37L14.25 10.15 4.97 9.7Q4.18 9.67 4.63 8.93L6.01 6.83Q6.37 6.29 7.11 6.14Z"/><path fill="#b3dcff" d="M14.25 10.15L10.24 18.9 1.81 20.73Q.87 20.96 1.3 20.06L3.6 15.28Q3.88 14.67 4.58 14.37Z"/></svg></button>
+                <button id="wheel"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></button>
+              </div>
             </div>
           </div>
           <div class="demo-caption">
@@ -81,7 +81,7 @@
             <output id="feedback" aria-live="polite"></output>
           </div>
         </div>
-        <a id="zoom" href="./studio.webp"><img id="preview" alt="Runfold" width="1860" height="1275" fetchpriority="high"></a>
+        <a id="zoom" href="./studio.webp"><img id="preview" alt="Runfold" width="1920" height="1200" fetchpriority="high"></a>
         <noscript><img src="./studio.webp" alt="Runfold"></noscript>
         <p id="description" aria-live="polite"></p>
       </div>
@@ -91,17 +91,70 @@
     <div class="eyebrow" data-zh="应用场景">USE CASES</div>
     <h2 data-zh="从每天都在做的事开始。">Start with a task you do every day.</h2>
     <div class="cases">
-      <article><span>01</span><h3 data-zh="订单日报">Daily reports</h3><p data-zh="定时打开订单页，提取当天数据，用脚本汇总并保存到本地。">Open the orders page on a schedule, extract the day’s data and save a summary with a script.</p></article>
-      <article><span>02</span><h3 data-zh="异常接管">Remote handoff</h3><p data-zh="设置登录弹窗检测。命中时暂停，在手机上手动处理，复查登录状态后再继续。">Pause when a configured sign-in prompt appears. Resolve it on your phone and recheck the page before resuming.</p></article>
-      <article><span>03</span><h3 data-zh="发票归档">Invoice filing</h3><p data-zh="下载发票，用 OCR 读取日期和编号，再按月份整理文件。">Download invoices, read dates and numbers with OCR, then organize the files by month.</p></article>
+      <article><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></svg><h3 data-zh="订单日报">Daily reports</h3><p data-zh="定时打开订单页，提取当天数据，用脚本汇总并保存到本地。">Open the orders page on a schedule, extract the day’s data and save a summary with a script.</p></article>
+      <article><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3M8 21h4m-2 0v-4m5-5h6v9h-6z"/></svg><h3 data-zh="异常接管">Remote handoff</h3><p data-zh="设置登录弹窗检测。命中时暂停，在手机上手动处理，复查登录状态后再继续。">Pause when a configured sign-in prompt appears. Resolve it on your phone and recheck the page before resuming.</p></article>
+      <article><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0h18M9 15h6"/></svg><h3 data-zh="发票归档">Invoice filing</h3><p data-zh="下载发票，用 OCR 读取日期和编号，再按月份整理文件。">Download invoices, read dates and numbers with OCR, then organize the files by month.</p></article>
     </div>
   </section>
+  <section id="mobile" class="wrap">
+    <div class="mobile-copy">
+      <div class="eyebrow" data-zh="Runfold 移动工作台">RUNFOLD MOBILE</div>
+      <h2 data-zh="离开电脑，也能接手。">Take over from your phone.</h2>
+      <p data-zh="扫一次电脑上的二维码，确认配对。在手机上查看每台电脑的进度，收到审批或协助请求时，直接打开远程桌面。">Scan the QR code on your computer and approve the pairing. Check each PC’s progress, review requests and open the remote desktop when a run needs help.</p>
+      <a class="btn light" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18h2"/></svg><span data-zh="获取移动工作台">Get the mobile app</span></a>
+    </div>
+    <div class="device"><img id="companion" width="780" height="1360" loading="lazy" alt="Runfold mobile console"></div>
+  </section>
+  <section id="pricing" class="wrap">
+    <div class="eyebrow" data-zh="开源客户端 · 官方云加速">OPEN-CORE · CLOUD ACCELERATION</div>
+    <h2 data-zh="客户端开源免费，按需解锁官方极速云通道。">Open-source client. Upgrade for low-latency cloud relay.</h2>
+    <p class="lead" data-zh="核心桌面与手机端开源透明，流程与凭据全部留在本地电脑。局域网与 P2P 直连永久不限流；跨网需要极速低延迟中继或多台电脑时，在电脑端「连接手机 → 输入卡密」即可即刻解锁。">Open-source clients keep your workflows and credentials on your own PC. LAN and direct P2P are always unlimited; activate a license key anytime for low-latency cloud relay and multi-PC control.</p>
+    <div class="plans">
+      <article class="plan">
+        <span data-zh="免费版">FREE</span>
+        <h3 data-zh="个人基础版">Starter</h3>
+        <div class="price"><span data-zh="¥0">$0</span> <b data-zh="/ 永久免费">/ forever</b></div>
+        <ul>
+          <li data-zh="绑定 1 台受控电脑，完整本地录制与定时任务">1 PC · full local desktop &amp; web automation</li>
+          <li data-zh="局域网 &amp; P2P 直连永久不限时长、不限流量">Unlimited LAN &amp; direct P2P remote control</li>
+          <li data-zh="每月赠送 1 GB 高速中继，超额自动省流保底不断网">1 GB/mo high-speed relay + soft-floor fallback</li>
+          <li data-zh="手机实时监控日志、异常审批与远程接管">Mobile live logs, approvals &amp; handoff</li>
+        </ul>
+        <a class="btn light" href="#download" data-zh="免费下载 ↓">Download free ↓</a>
+      </article>
+      <article class="plan featured">
+        <span data-zh="推荐 · 最受欢迎">PRO · MOST POPULAR</span>
+        <h3 data-zh="Pro 个人效率版">Pro Cloud</h3>
+        <div class="price"><span data-zh="¥19.9">$9</span> <b data-zh="/ 月 · 年付 ¥168">/ mo · $79 / yr</b></div>
+        <ul>
+          <li data-zh="最多绑定 3 台电脑，单机支持 4 台手机/平板同时操控">Up to 3 PCs · 4 simultaneous mobile controllers</li>
+          <li data-zh="解锁广州 200M 极速 UDP 专线（低至 12ms）+ 20 GB/月高速流量">20 GB/mo high-speed relay + Pro UDP TURN node</li>
+          <li data-zh="2K / 30fps 超清画质、100 MB 文件秒传与多屏切换">Crisp 2K/30fps H.264 · 100 MB transfer &amp; multi-monitor</li>
+          <li data-zh="固定二维码一次授权永久免验证，支持换机解绑">Fixed QR one-tap approval · easy device rebind</li>
+        </ul>
+        <a class="btn" data-buy="pro" href="#download" data-zh="获取 Pro 激活码">Get Pro license</a>
+      </article>
+      <article class="plan">
+        <span data-zh="多机工作室">ULTRA · STUDIO</span>
+        <h3 data-zh="Ultra 多机尊享版">Ultra Studio</h3>
+        <div class="price"><span data-zh="¥49.9">$25</span> <b data-zh="/ 月 · 年付 ¥420">/ mo · $199 / yr</b></div>
+        <ul>
+          <li data-zh="最多绑定 10 台电脑，手机总控台一站式值守">Up to 10 PCs in one mobile console</li>
+          <li data-zh="每月 80 GB 官方高速中继流量 + 最高优先级 UDP 专线">80 GB/mo high-speed cloud relay + priority UDP TURN</li>
+          <li data-zh="适合电商多店、多维数据表批量处理与 AI 无人值守">Built for e-commerce, DataPools &amp; AI agents</li>
+          <li data-zh="支持电脑防休眠 24 小时在线与 1 对 1 配置协助">24/7 keep-awake unattended mode &amp; direct support</li>
+        </ul>
+        <a class="btn light" data-buy="ultra" href="#download" data-zh="获取 Ultra 激活码">Get Ultra license</a>
+      </article>
+    </div>
+    <p class="plan-note" id="buy-hint" role="status" data-zh="激活方式：安装打开电脑端 Runfold → 点击「连接手机」→ 展开「输入卡密激活」粘贴 RF-PRO-XXXX 即可立即生效。">How to activate: open Runfold on Windows → Connect phone → Activate key, then paste your RF-PRO-XXXX license code.</p>
+  </section>
   <section id="download" class="wrap">
-    <h2>Runfold <small data-version></small></h2>
+    <h2><span data-zh="下载 Runfold">Download Runfold</span> <small data-version></small></h2>
     <div class="packages">
-      <article><h3 data-zh="Windows 工作台">Runfold for Windows</h3><p data-zh="在 64 位 Windows 上编辑、录制和运行流程。">Build, record and run workflows on 64-bit Windows.</p>
+      <article><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM12 17v4M8 21h8"/></svg><h3 data-zh="Windows 工作台">Runfold for Windows</h3><p data-zh="在 64 位 Windows 上编辑、录制和运行流程。">Build, record and run workflows on 64-bit Windows.</p>
         <a class="btn" data-os="windows" href="https://github.com/Wiatt1706/runfold/releases/latest" data-zh="前往 GitHub 下载 ↗">Get it on GitHub ↗</a></article>
-      <article><h3 data-zh="Android 移动工作台">Runfold for Android</h3><p data-zh="查看任务、处理审批，或主动连接已授权的电脑。">Monitor runs, approve requests, or connect directly to a paired PC.</p>
+      <article><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18h2"/></svg><h3 data-zh="Android 移动工作台">Runfold for Android</h3><p data-zh="查看任务、处理审批，或主动连接已授权的电脑。">Monitor runs, approve requests, or connect directly to a paired PC.</p>
         <a class="btn" data-os="android" href="https://github.com/Wiatt1706/runfold/releases/latest" data-zh="前往 GitHub 下载 ↗">Get it on GitHub ↗</a></article>
     </div>
     <details id="release" hidden><summary data-zh="版本更新">Release notes</summary><p></p></details>
@@ -109,12 +162,13 @@
   <section id="faq" class="wrap">
     <h2 data-zh="常见问题">Common questions</h2>
     <details><summary data-zh="使用前需要配置 AI 吗？">Do I need an AI model?</summary><p data-zh="录制和手动编排不需要模型。复杂自然语言任务需要在设置中连接模型。生成的步骤须由你确认后运行。">Recording and manual editing work without a model. Connect a model in Settings for complex requests. You review the steps before running them.</p></details>
-    <details><summary data-zh="怎样从手机接管电脑？">How can I control my PC?</summary><p data-zh="在电脑上打开「连接手机」，确认权限后，用 Runfold 扫描二维码。2.12 及以上版本一次扫码即可配对，点「主动控制」才会开始操作。旧版请按提示完成桌面授权。你可以随时在电脑上撤销授权。">Open Connect phone on your PC, check the permissions and scan the QR code with Runfold. With version 2.12 or later on both devices, one scan pairs them. Tap Remote control to start. On earlier versions, follow the extra authorization prompt. Revoke access on the PC at any time.</p></details>
-    <details><summary data-zh="手机用 4G 或 5G 能连接吗？">Can I connect over mobile data?</summary><p data-zh="在电脑上选择跨网连接，等公网地址验证通过再扫码。电脑需要保持运行。如果能打开工作台却没有桌面画面，部分网络需要配置 TURN 视频中继，也可以先切回同一 Wi-Fi。">Select cross-network access and wait for the address check before scanning. Keep the PC running. If Runfold loads without video, your network may require a TURN relay. You can also try the same Wi-Fi network as your PC.</p></details>
+    <details><summary data-zh="怎样从手机接管电脑？">How can I control my PC?</summary><p data-zh="在电脑上打开「连接手机」，用手机扫固定二维码后，在电脑点一下「同意连接」（或输入口令），即可永久授权。后续每次打开手机免验证秒连，支持多台手机/平板同时操控，电脑端可随时断开画面或删除单台设备授权。">Open Connect phone on your PC, scan the fixed QR code, and click Approve on PC once. Subsequent connections require zero verification, support multiple simultaneous devices, and can be disconnected or individually revoked anytime.</p></details>
+    <details><summary data-zh="手机用 4G 或 5G 能连接吗？">Can I connect over mobile data?</summary><p data-zh="可以。官方安装包已内置极速跨网云加速与 P2P 直连能力：局域网和 P2P 直连永久不限流量，无法直连的严苛网络会自动走官方低延迟中继。免费版每月赠送 1 GB 高速中继，超额自动切换省流保底档不断网；升级 Pro/Ultra 卡密可享 20–80 GB 高速通道与多台电脑绑定。">Yes. Official builds connect over our low-latency cloud relay and STUN/TURN P2P stack out of the box. LAN and direct P2P are unlimited, Free includes 1 GB/mo high-speed relay plus an always-available soft floor, and Pro/Ultra unlock 20–80 GB/mo and multi-PC control.</p></details>
+    <details><summary data-zh="免费版和 Pro 有什么区别？卡密如何激活？">How do Free and Pro differ, and how do I activate a key?</summary><p data-zh="本地流程录制、定时运行、OCR、数据池和局域网/P2P 远控全部免费开源。Pro/Ultra 主要提供更高额度的官方低延迟中继流量与多台电脑绑定。获得卡密后，在电脑端「连接手机 → 输入卡密激活」粘贴即可秒生效，首次激活时才开始计算有效天数。">All local automation, scheduling, OCR, data pools and LAN/P2P remote control are free and open source. Pro and Ultra expand official high-speed relay bandwidth and multi-PC slots. Paste your key under Connect phone → Activate key; validity begins on first activation.</p></details>
     <details><summary data-zh="能继续使用旧流程吗？">Can I keep my existing workflows?</summary><p data-zh="工作台沿用原数据目录。用相同 Windows 账户升级。升级前建议备份重要流程。">Use the same Windows account to keep the existing data directory. Back up important workflows before upgrading.</p></details>
     <details><summary data-zh="如何停止运行？">How do I stop a run?</summary><p data-zh="按默认急停键 F12，或在已连接的手机上点「急停」。">Press F12, the default stop key, or tap Stop on your connected phone.</p></details>
   </section>
 </main>
-<footer class="wrap"><span>© 2026 Runfold</span><a href="https://github.com/Wiatt1706/runfold/issues" data-zh="反馈问题 ↗">Report an issue ↗</a></footer>
+<footer class="wrap"><a class="brand" href="#"><img alt="Runfold" src="./signature.svg" width="140" height="25"></a><span>© 2026 Runfold</span><a href="https://github.com/Wiatt1706/runfold/issues" data-zh="反馈问题 ↗">Report an issue ↗</a></footer>
 </body>
 </html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="top" x1="0" y1=".85" x2=".98" y2=".09">
+      <stop stop-color="#f6faff" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#cce8ff"/>
+      <stop offset="1" stop-color="#6abdff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".12" y1="1" x2=".95" y2=".2">
+      <stop stop-color="#d9ebff" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#acd0ff" stop-opacity=".64"/>
+      <stop offset=".93" stop-color="#2860ff"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="1" x2=".93" y2="0">
+      <stop stop-color="#b1d4ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#99ddff"/>
+    </linearGradient>
+  </defs>
+  <path d="M268 209L1522 0 1058 434 682 276 210 314Z" fill="url(#top)"/>
+  <path d="M1280 167L213 588 109 770 994 622Z" fill="url(#edge)"/>
+  <path d="M362 678L1440 252V522L1219 740 324 748Z" fill="url(#fold)"/>
+  <path d="M1440 17L1440 384 1054 752 834 760Z" fill="url(#top)"/>
+  <path d="M1439 489L1196 729 913 760 1440 553Z" fill="url(#edge)"/>
+</svg>
