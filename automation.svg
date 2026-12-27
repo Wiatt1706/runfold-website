@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" fill="none">
+  <defs>
+    <style>
+      /* Draw the tiles and icons in the same square coordinates.
+         Both axes use the background grid's rise/run of 74/128. */
+      .plane { transform: matrix(1, .578125, -1, .578125, 0, 0) }
+      @media (prefers-reduced-motion:no-preference) {
+        #signal { animation: travel 5s linear infinite }
+        @keyframes travel {to {stroke-dashoffset:300}}
+      }
+    </style>
+    <linearGradient id="white" x2=".15" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#f5f9ff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#dceaff"/><stop offset=".45" stop-color="#d4e6ff"/>
+      <stop offset=".55" stop-color="#aecdfb"/><stop offset="1" stop-color="#c7deff"/>
+    </linearGradient>
+    <linearGradient id="blue">
+      <stop stop-color="#408fff"/><stop offset=".46" stop-color="#246eff"/>
+      <stop offset=".54" stop-color="#174fea"/><stop offset="1" stop-color="#296dff"/>
+    </linearGradient>
+    <linearGradient id="wing" x1=".12" y1=".05" x2=".85" y2=".66">
+      <stop stop-color="#63caff"/><stop offset=".46" stop-color="#338aff"/><stop offset="1" stop-color="#134dff"/>
+    </linearGradient>
+    <linearGradient id="tail" x1=".12" y1=".8" x2=".93" y2=".25">
+      <stop stop-color="#2067ff"/><stop offset=".61" stop-color="#183bf3"/><stop offset="1" stop-color="#0a1b9e"/>
+    </linearGradient>
+    <filter id="ambient" x="-50%" y="-80%" width="200%" height="280%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft" x="-30%" y="-40%" width="160%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+
+    <rect id="face" class="plane" x="-84" y="-84" width="168" height="168" rx="25"/>
+    <g id="slab">
+      <use href="#face" y="17"/>
+      <path d="M-153.35 0v17L0 55l153.35-38V0Z"/>
+    </g>
+    <g id="tile">
+      <use href="#slab" fill="url(#edge)"/>
+      <use href="#face" fill="url(#white)" stroke="white" stroke-width="1.6"/>
+    </g>
+    <g id="satellite" transform="scale(.52)">
+      <use href="#face" y="42" fill="#275bbf" opacity=".2" filter="url(#ambient)"/>
+      <use href="#face" y="25" fill="#3265c4" opacity=".17" filter="url(#soft)"/>
+      <use href="#tile"/>
+    </g>
+    <path id="routes" d="M143 140 199 172.4Q214 181 199 189.7L153 216.3Q138 225 153 233.7L249 289.2
+      M494 101 453 125Q438 134 423 125L385 103Q370 94 355 103L277 148Q262 157 277 166L317 189
+      M669 265 618 294Q603 303 588 294L550 272Q535 263 520 272L456 309
+      M530 480 454 436Q439 427.3 454 418.6L495 395Q510 386.3 495 377.6L431 340.6
+      M127 408 177 379Q192 370 207 379L225 389Q240 398 255 389L340 340"/>
+    <g id="node">
+      <ellipse rx="6" ry="3.5" fill="#fff" stroke="#659eff" stroke-width="1.5"/>
+      <ellipse rx="3" ry="1.75" fill="#2475ff"/>
+    </g>
+    <g id="mark">
+      <path fill="#1a52ef" d="M60 23.5 56.63 24.83 41.74 56.49 63.2 21.62Z"/>
+      <path fill="url(#tail)" d="M60 23.5 15.16 41.21Q11.9 42.5 10.21 45.56L1.04 62.12Q0 64 2.12 63.65L38.25 57.62Q40.13 57.31 41.74 56.49Z"/>
+      <path fill="url(#wing)" d="M41.74 56.49Q43.36 55.67 44.71 54.34L97.65 2.31Q100 0 96.74 .54L32.41 11.26Q28.86 11.86 27.12 15L21.68 24.84Q20.76 26.5 22.65 26.36L60 23.5Z"/>
+    </g>
+  </defs>
+
+  <!-- Inlaid traces, including quieter return paths between the applications. -->
+  <g stroke-linecap="round">
+    <path d="M118 153 75 178Q60 187 75 196L119 221Q134 230 119 239L42 283
+      M177 107 244 68Q259 59 274 68L311 89Q326 98 341 89L422 42
+      M549 134 629 88Q644 79 659 88L708 116
+      M690 283 731 307Q746 316 731 325L599 401
+      M350 461 403 491Q418 500 433 491L495 455
+      M121 409 214 463Q229 472 244 463L287 438Q302 429 317 438L338 450"
+      stroke="#80abf7" stroke-width="1.6" stroke-dasharray="1 6" opacity=".48"/>
+    <g fill="#8db6ff" stroke="#fff" stroke-width="1.5">
+      <circle cx="42" cy="283" r="4"/><circle cx="422" cy="42" r="4"/><circle cx="549" cy="134" r="4"/>
+      <circle cx="708" cy="116" r="4"/><circle cx="599" cy="401" r="4"/><circle cx="344" cy="455" r="4"/>
+    </g>
+    <use href="#routes" stroke="#fff" stroke-width="6"/>
+    <use href="#routes" stroke="#82afff" stroke-width="2"/>
+    <use id="signal" href="#routes" stroke="#246aff" stroke-width="3" stroke-dasharray="17 133"/>
+  </g>
+  <use href="#node" x="145.5" y="225"/><use href="#node" x="318" y="124.35"/>
+  <use href="#node" x="603" y="298.5"/><use href="#node" x="446.5" y="427.3"/><use href="#node" x="241" y="393"/>
+
+  <!-- Browser -->
+  <g transform="translate(143 114)">
+    <use href="#satellite"/>
+    <g class="plane">
+      <g transform="rotate(-45)">
+        <path d="M-25.98-15A30 30 0 0 1 25.98-15H0L-12.99 7.5Z" fill="#ff4840"/>
+        <path d="M25.98-15A30 30 0 0 1 0 30L12.99 7.5 0-15Z" fill="#ffbf15"/>
+        <path d="M0 30A30 30 0 0 1-25.98-15L-12.99 7.5H12.99Z" fill="#16b568"/>
+        <circle r="13.8" fill="#2782ff" stroke="#fff" stroke-width="3.5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Spreadsheet -->
+  <g transform="translate(494 76)">
+    <use href="#satellite"/>
+    <g class="plane">
+      <rect x="-18" y="-26" width="42" height="52" rx="3" fill="#087847"/>
+      <path fill="#21ad6b" d="M-18-23Q-18-26-15-26H21Q24-26 24-23V0H-18Z"/>
+      <path fill="#38d18e" d="M-18-23Q-18-26-15-26H3V-13H-18Z"/>
+      <path fill="#119258" d="M3-13H24V0H3Z"/>
+      <path fill="#005535" d="M-18 13H24V23Q24 26 21 26H-15Q-18 26-18 23Z"/>
+      <rect x="-28" y="-17" width="34" height="34" rx="4" fill="#07804a"/>
+      <path d="M-9-10 9 10M-9 10 9-10" transform="translate(-11 0) rotate(-45)" stroke="#fff" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- AI chat -->
+  <g transform="translate(671 229)">
+    <use href="#satellite"/>
+    <g class="plane">
+      <g transform="rotate(-45) translate(0 -1)">
+        <path d="M-14 26.53A30 30 0 1 1-3 29.85L-19 35Z" fill="#8055f6"/>
+        <path d="M-3-19Q-1-3 14 0-1 2-3 19-5 2-20 0-5-3-3-19M11-21Q12-14 18-13 12-12 11-5 10-12 4-13 10-14 11-21" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Runfold -->
+  <g transform="translate(383 221) scale(1.075)">
+    <use href="#face" y="105" fill="#215fdc" opacity=".26" filter="url(#ambient)"/>
+    <use href="#face" y="83" fill="#3265c4" opacity=".18" filter="url(#soft)"/>
+    <g transform="translate(0 60)">
+      <use href="#slab" fill="url(#edge)"/>
+      <use href="#face" fill="#d7e7ff" stroke="#f0f7ff" stroke-width="2"/>
+    </g>
+    <g transform="translate(0 30)">
+      <use href="#slab" fill="url(#blue)"/>
+      <use href="#face" fill="#4e96ff"/>
+    </g>
+    <use href="#tile"/>
+    <g class="plane">
+      <use href="#mark" transform="scale(1.32 1.2) rotate(-57.3) translate(-49 -32)"/>
+    </g>
+  </g>
+
+  <!-- Windows -->
+  <g transform="translate(123 390)">
+    <use href="#satellite"/>
+    <g class="plane" fill="#1687fa">
+      <path d="M-25-25H-2V-2H-25ZM2-25H25V-2H2ZM-25 2H-2V25H-25ZM2 2H25V25H2Z"/>
+    </g>
+  </g>
+
+  <!-- Files -->
+  <g transform="translate(530 454)">
+    <use href="#satellite"/>
+    <g class="plane">
+      <path d="M-29 18V-20Q-29-25-24-25H-9L-3-19H24Q29-19 29-14V18Q29 23 24 23H-24Q-29 23-29 18Z" fill="#ef9409"/>
+      <rect x="-26" y="-15" width="52" height="30" rx="2" fill="#fff"/>
+      <rect x="-29" y="-10" width="58" height="34" rx="4" fill="#ffbe32"/>
+    </g>
+  </g>
+</svg>
