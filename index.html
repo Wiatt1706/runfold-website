@@ -64,6 +64,13 @@
     <div class="art" aria-hidden="true"><img src="./automation.svg" fetchpriority="high" alt="" width="780" height="560"></div>
   </section>
   <section id="studio" class="wrap">
+    <div class="desktop-title">
+      <div class="eyebrow" data-zh="产品体验">Product tour</div>
+      <div class="heading">
+        <h2 data-zh="看看 Runfold 怎么处理订单">See how Runfold handles orders</h2>
+        <a class="outline-link" href="./reconcile-en.mp4" data-film="0" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg><span data-zh="看 25 秒对账实录">Watch the 25s demo</span></a>
+      </div>
+    </div>
     <div class="showcase">
       <div class="tabs" role="group" aria-label="Product">
         <button data-view="studio" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-zh="工作台">Workspace</span><small data-zh="描述任务，管理流程">Start and manage workflows</small></button>
@@ -74,18 +81,18 @@
         <button data-view="remote" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17H4q-2 0-2-2V6q0-2 2-2h15q2 0 2 2v2M7 21h4m-2-4v4"/><rect x="14" y="10" width="8" height="12" rx="1.5"/><path d="M17.5 19h1"/></svg><span data-zh="远程桌面">Remote</span><small data-zh="用手机接管电脑">Take control from your phone</small></button>
       </div>
       <div class="stage" data-view="studio">
-        <div id="examples" hidden>
-          <div class="example-head">
+        <div class="example-head">
             <h3 id="example-title"></h3>
             <a id="original" aria-haspopup="dialog" data-zh="查看原图 ↗">Full image ↗</a>
-          </div>
+        </div>
+        <div id="examples" hidden>
           <div data-example="studio" hidden>
             <p class="prompt" data-zh="打开订单页，提取今天的订单总额并记录到日志。">Open the orders page and log today’s order total.</p>
             <strong data-zh="我的流程">My workflows</strong>
             <ul class="example-list">
-              <li><span data-zh="每日订单汇总">Daily order report</span><em data-zh="已完成">Done</em></li>
-              <li><span data-zh="按月归档发票">File invoices by month</span><em data-zh="已完成">Done</em></li>
-              <li><span data-zh="同步库存清单">Sync inventory</span><em data-zh="已完成">Done</em></li>
+              <li><span data-zh="每日订单汇总">Daily order report</span><em data-zh="未运行">Not run</em></li>
+              <li><span data-zh="按月归档发票">File invoices by month</span><em data-zh="未运行">Not run</em></li>
+              <li><span data-zh="同步库存清单">Sync inventory</span><em data-zh="未运行">Not run</em></li>
             </ul>
           </div>
           <div data-example="chat" hidden>
@@ -107,12 +114,19 @@
             </ol>
           </div>
           <div data-example="pool" hidden>
+            <div class="pool-tools">
+              <strong data-zh="门店订单">Store orders</strong><span data-zh="3 笔">3 orders</span>
+              <div class="switcher" id="phase" role="group" aria-label="Order status">
+                <button aria-pressed="false" data-zh="导入后">Imported</button>
+                <button aria-pressed="true" data-zh="对账后">Reconciled</button>
+              </div>
+            </div>
             <table aria-labelledby="example-title">
-              <thead><tr><th data-zh="订单号">Order</th><th data-zh="应收">Due</th><th data-zh="实收">Paid</th><th data-zh="对账结果">Result</th></tr></thead>
+              <thead><tr><th data-zh="订单号">Order</th><th class="extra" data-zh="门店">Store</th><th data-zh="应收">Due</th><th data-zh="实收">Paid</th><th class="extra" data-zh="差额">Difference</th><th data-zh="对账结果">Result</th></tr></thead>
               <tbody>
-                <tr><td>RF-101</td><td>268</td><td>268</td><td data-zh="金额一致">Matched</td></tr>
-                <tr><td>RF-102</td><td>320</td><td>300</td><td data-zh="优惠券抵扣">Coupon</td></tr>
-                <tr><td>RF-103</td><td>158</td><td>158</td><td data-zh="金额一致">Matched</td></tr>
+                <tr><td>RF-101</td><td class="extra" data-zh="杭州">Hangzhou</td><td>268</td><td>268</td><td class="extra">¥0</td><td data-zh="金额一致">Matched</td></tr>
+                <tr><td>RF-102</td><td class="extra" data-zh="上海">Shanghai</td><td>320</td><td>300</td><td class="extra">−¥20</td><td data-zh="优惠券抵扣">Coupon</td></tr>
+                <tr><td>RF-103</td><td class="extra" data-zh="宁波">Ningbo</td><td>158</td><td>158</td><td class="extra">¥0</td><td data-zh="金额一致">Matched</td></tr>
               </tbody>
             </table>
           </div>
@@ -158,20 +172,10 @@
           <span class="record-example" aria-hidden="true"><span data-zh="打开订单页">Open orders</span> → <span data-zh="点击导出">Click export</span> → <span data-zh="保存文件">Save file</span></span>
           <svg class="expand icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg>
         </a>
-        <div id="comparison" hidden>
-          <a href="./orders.jpg" aria-haspopup="dialog">
-            <span data-zh="导入后 · 3 笔待核对">Imported · 3 orders to check</span>
-            <span class="order-shot"><img data-asset="orders" alt="Three orders with a blank result column"></span>
-          </a>
-          <a href="./results.jpg" aria-haspopup="dialog">
-            <span data-zh="核对后 · 结果已写回">Reconciled · 3 results saved</span>
-            <span class="order-shot"><img data-asset="results" alt="Orders RF-101 and RF-103 match. A coupon explains the ¥20 difference on RF-102."></span>
-          </a>
-        </div>
-        <noscript><style>#zoom,.tabs,.quick-plans,.plan-actions {display:none!important}.showcase{display:block}</style><img src="./studio.webp" alt="Runfold"></noscript>
+        <noscript><style>#zoom,.tabs,.example-head,.caption,#period,#compare {display:none!important}#plan-details summary {display:flex!important}.quick-plans .amount {display:table-row!important}.showcase{display:block}</style><img src="./studio.webp" alt="Runfold"></noscript>
         <div class="caption">
           <p id="description" aria-live="polite"></p>
-          <a href="#pools" data-zh="查看对账流程 →" hidden>See workflow →</a>
+          <a id="approval-play" href="./reconcile-en.mp4#t=9" data-film="9" aria-haspopup="dialog" data-zh="看手机审批 ↗" hidden>See mobile approval ↗</a>
           <a id="sample-play" href="./reconcile-en.mp4" data-film="0" aria-haspopup="dialog" data-zh="▶　看 25 秒对账实录" hidden>▶　Watch demo · 25s</a>
           <a href="#mobile" data-zh="了解手机端 →" hidden>Explore mobile →</a>
         </div>
@@ -221,24 +225,24 @@
       </div>
     </div>
   </dialog>
-  <section id="pools" class="wrap">
-    <div>
-      <div class="eyebrow" data-zh="多维数据池">Data pools</div>
-      <h2 data-zh="一张表，核对每笔订单">Reconcile orders in one table</h2>
-      <p data-zh="导入 CSV 或直接粘贴订单，流程会逐行核对金额，把结果写回原表。关联门店表，还能按门店统计订单数、汇总实收金额。">Import a CSV or paste orders. Runfold checks each payment and writes the result back to the same row. Link a store table to count orders and total payments by store.</p>
-      <div class="chapters">
-        <a href="./reconcile-en.mp4" data-film="0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time><span data-zh="导入三笔订单，核对应收和实收">Check payments for three orders</span></a>
-        <a href="./reconcile-en.mp4#t=9" data-film="9" aria-haspopup="dialog"><time datetime="PT9S">00:09</time><span data-zh="少收 20 元，在手机上确认优惠券抵扣">Confirm a ¥20 coupon on your phone</span></a>
-        <a href="./reconcile-en.mp4#t=19" data-film="19" aria-haspopup="dialog"><time datetime="PT19S">00:19</time><span data-zh="回到数据池，查看每笔对账结果">Review the results in the original table</span></a>
-      </div>
-    </div>
-    <a class="film-cover" href="./reconcile-en.mp4" data-film="0" aria-haspopup="dialog">
-      <img loading="lazy" width="1152" height="648" alt="">
-      <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8Z" fill="currentColor"/></svg><span data-zh="播放实录">Play demo</span> · 0:25</span>
-    </a>
-  </section>
   <details id="chapter-details" class="wrap">
     <summary data-zh="订单对账 · 分段观看">Watch by chapter</summary>
+    <section id="pools" class="wrap">
+      <div>
+        <div class="eyebrow" data-zh="多维数据池">Data pools</div>
+        <h2 data-zh="一张表，核对每笔订单">Reconcile orders in one table</h2>
+        <p data-zh="导入 CSV 或直接粘贴订单，流程会逐行核对金额，把结果写回原表。关联门店表，还能按门店统计订单数、汇总实收金额。">Import a CSV or paste orders. Runfold checks each payment and writes the result back to the same row. Link a store table to count orders and total payments by store.</p>
+        <div class="chapters">
+          <a href="./reconcile-en.mp4" data-film="0" aria-haspopup="dialog"><time datetime="PT0S">00:00</time><span data-zh="导入三笔订单，核对应收和实收">Check payments for three orders</span></a>
+          <a href="./reconcile-en.mp4#t=9" data-film="9" aria-haspopup="dialog"><time datetime="PT9S">00:09</time><span data-zh="少收 20 元，在手机上确认优惠券抵扣">Confirm a ¥20 coupon on your phone</span></a>
+          <a href="./reconcile-en.mp4#t=19" data-film="19" aria-haspopup="dialog"><time datetime="PT19S">00:19</time><span data-zh="回到数据池，查看每笔对账结果">Review the results in the original table</span></a>
+        </div>
+      </div>
+      <a class="film-cover" href="./reconcile-en.mp4" data-film="0" aria-haspopup="dialog">
+        <img loading="lazy" width="1152" height="648" alt="">
+        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8v12.4L14 8Z" fill="currentColor"/></svg><span data-zh="播放实录">Play demo</span> · 0:25</span>
+      </a>
+    </section>
   </details>
   <section id="workflows" class="wrap">
     <div class="eyebrow" data-zh="应用场景">USE CASES</div>
@@ -260,70 +264,92 @@
   </section>
   <section id="pricing" class="wrap">
     <div class="eyebrow" data-zh="服务与价格">SERVICES &amp; PRICING</div>
-    <h2 id="price-title"><span data-zh="本地自动化免费，">Free local automation. </span><span data-zh="跨网按需升级">Optional cloud relay.</span></h2>
-    <p class="lead" data-zh="本地运行、自定义 AI 模型和局域网直连免费。跨网审批与远程控制可用官方云中继，按电脑数量和每月高速流量选择方案。">Local workflows, custom AI models and LAN access are free. For approvals and remote access across networks, choose a Cloud Relay plan by PC count and monthly high-speed data.</p>
+    <div class="heading">
+      <h2 id="price-title"><span data-zh="本地自动化免费，">Free local automation. </span><span data-zh="云中继按需升级">Optional cloud relay.</span></h2>
+      <div class="switcher" id="period" role="group" aria-label="Billing period">
+        <button aria-pressed="true" data-zh="月付">Monthly</button>
+        <button aria-pressed="false" data-zh="年付">Yearly</button>
+      </div>
+    </div>
+    <p class="lead" data-zh="开源工作台包含本地运行、自定义 AI 模型和局域网直连。跨网使用官方云中继时，按电脑数量和流量选方案。">Local workflows, custom AI models and LAN access are free. Choose a Cloud Relay plan by PC count and monthly high-speed data.</p>
     <div class="quick-plans">
       <table aria-labelledby="price-title">
-        <thead><tr><th data-zh="云中继">Relay</th><th data-zh="免费">Free</th><th>Pro</th><th>Ultra</th></tr></thead>
+        <thead><tr><th><span class="wide" data-zh="官方云中继">Cloud Relay</span><span class="narrow" data-zh="云中继">Relay</span></th><th data-zh="免费版">Free</th><th>Pro <span class="recommended" data-zh="推荐">Popular</span></th><th>Ultra</th></tr></thead>
         <tbody>
-          <tr><th scope="row" data-zh="月付">Monthly</th><td data-zh="¥0">$0</td><td data-zh="¥19.9">$9</td><td data-zh="¥49.9">$25</td></tr>
-          <tr><th scope="row" data-zh="年付">Yearly</th><td data-zh="¥0">$0</td><td data-zh="¥168">$79</td><td data-zh="¥420">$199</td></tr>
+          <tr class="amount monthly">
+            <th scope="row" data-zh="月付">Monthly</th>
+            <td><strong data-zh="¥0">$0</strong> <small data-zh="永久免费">forever</small></td>
+            <td><strong data-zh="¥19.9">$9</strong> <small data-zh="/ 月">/ mo</small></td>
+            <td><strong data-zh="¥49.9">$25</strong> <small data-zh="/ 月">/ mo</small></td>
+          </tr>
+          <tr class="amount yearly">
+            <th scope="row" data-zh="年付">Yearly</th>
+            <td><strong data-zh="¥0">$0</strong> <small data-zh="永久免费">forever</small></td>
+            <td><strong data-zh="¥168">$79</strong> <small data-zh="/ 年">/ yr</small></td>
+            <td><strong data-zh="¥420">$199</strong> <small data-zh="/ 年">/ yr</small></td>
+          </tr>
+          <tr class="wide"><th scope="row" data-zh="适用场景">Best for</th><td data-zh="个人偶尔远程审批">Occasional approvals</td><td data-zh="日常跨网办公">Everyday remote work</td><td data-zh="多店铺、多机值守">Multi-PC operations</td></tr>
           <tr><th scope="row" data-zh="绑定电脑">PCs</th><td data-zh="1 台">1</td><td data-zh="3 台">3</td><td data-zh="10 台">10</td></tr>
-          <tr><th scope="row" data-zh="高速流量/月">Data/mo</th><td>1 GB</td><td>20 GB</td><td>80 GB</td></tr>
+          <tr><th scope="row"><span class="wide" data-zh="每月高速中继流量">High-speed data/mo</span><span class="narrow" data-zh="高速流量/月">Data/mo</span></th><td>1 GB</td><td>20 GB</td><td>80 GB</td></tr>
         </tbody>
+        <tfoot class="wide"><tr>
+          <td><button id="compare" aria-expanded="false" aria-controls="plan-details" data-zh="展开各版权益 ＋">Compare features ＋</button></td>
+          <td><a class="outline-link" href="#download" data-zh="免费下载 ↓">Download free ↓</a></td>
+          <td><a class="outline-link" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Pro ↗">Ask about Pro on X ↗</a></td>
+          <td><a class="outline-link" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Ultra ↗">Ask about Ultra on X ↗</a></td>
+        </tr></tfoot>
       </table>
       <details id="plan-details">
         <summary data-zh="查看画质、文件传输和服务差异">Compare video, transfers and support</summary>
+        <div class="plans">
+          <article class="plan">
+            <span data-zh="免费版">FREE</span>
+            <h3 data-zh="开源工作台">Open-source app</h3>
+            <ul>
+              <li data-zh="本地录制、流程编排与定时执行">Local recording, editing and scheduling</li>
+              <li data-zh="局域网和 P2P 直连不限时长、不限流量">Unlimited LAN and direct P2P connections</li>
+              <li data-zh="官方云中继可绑定 1 台电脑">1 PC on Runfold Cloud Relay</li>
+              <li data-zh="每月 1 GB 高速中继，超额切换至省流模式">1 GB/mo high-speed relay, then data saver mode</li>
+            </ul>
+            <a class="btn light" href="#download" data-zh="免费下载 ↓">Download free ↓</a>
+          </article>
+          <article class="plan featured">
+            <span data-zh="推荐方案">RECOMMENDED</span>
+            <h3 data-zh="Pro 云中继">Pro Cloud Relay</h3>
+            <ul>
+              <li data-zh="最多绑定 3 台电脑，每台支持 4 部移动设备同时操控">Up to 3 PCs · 4 simultaneous mobile controllers</li>
+              <li data-zh="每月 20 GB 高速中继，支持广州 UDP 专线">20 GB/mo high-speed relay + Pro UDP TURN node</li>
+              <li data-zh="2K / 30fps 超清画质、100 MB 文件秒传与多屏切换">Crisp 2K/30fps H.264 · 100 MB transfer &amp; multi-monitor</li>
+              <li data-zh="扫码配对后可重复连接，支持换机解绑">Fixed QR one-tap approval · easy device rebind</li>
+            </ul>
+            <a class="btn" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Pro ↗">Ask about Pro on X ↗</a>
+          </article>
+          <article class="plan">
+            <span data-zh="多机工作室">ULTRA · STUDIO</span>
+            <h3 data-zh="Ultra 云中继">Ultra Cloud Relay</h3>
+            <ul>
+              <li data-zh="最多绑定 10 台电脑，手机总控台一站式值守">Up to 10 PCs in one mobile console</li>
+              <li data-zh="每月 80 GB 官方高速中继流量 + 最高优先级 UDP 专线">80 GB/mo high-speed cloud relay + priority UDP TURN</li>
+              <li data-zh="适合电商多店、多维数据表批量处理与 AI 无人值守">Built for e-commerce, DataPools &amp; AI agents</li>
+              <li data-zh="支持 24 小时防休眠与一对一配置协助">24/7 keep-awake unattended mode &amp; direct support</li>
+            </ul>
+            <a class="btn light" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Ultra ↗">Ask about Ultra on X ↗</a>
+          </article>
+        </div>
+        <p class="plan-note" data-zh="官方安装包内置云中继。已有激活码？在 Windows 工作台打开「连接手机 → 输入卡密激活」，粘贴激活码即可。">Official builds include access to Runfold Cloud Relay. To activate your plan, paste your key under Connect phone → Activate key in Runfold for Windows.</p>
       </details>
     </div>
     <div class="plan-actions">
       <p data-zh="免费版高速流量用完后，自动切换到省流模式。">The free plan switches to data saver mode after 1 GB.</p>
       <a class="btn" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询云中继 ↗">Ask about Cloud Relay on X ↗</a>
+      <a class="wide" href="#custom" data-zh="需要专属流程？了解定制服务 →">Need a custom workflow? →</a>
     </div>
-    <div class="plans">
-      <article class="plan">
-        <span data-zh="免费版">FREE</span>
-        <h3 data-zh="开源工作台">Open-source app</h3>
-        <div class="price"><span data-zh="¥0">$0</span> <b data-zh="/ 永久免费">/ forever</b></div>
-        <ul>
-          <li data-zh="本地录制、流程编排与定时执行">Local recording, editing and scheduling</li>
-          <li data-zh="局域网和 P2P 直连不限时长、不限流量">Unlimited LAN and direct P2P connections</li>
-          <li data-zh="官方云中继可绑定 1 台电脑">1 PC on Runfold Cloud Relay</li>
-          <li data-zh="每月 1 GB 高速中继，超额切换至省流模式">1 GB/mo high-speed relay, then data saver mode</li>
-        </ul>
-        <a class="btn light" href="#download" data-zh="免费下载 ↓">Download free ↓</a>
-      </article>
-      <article class="plan featured">
-        <span data-zh="推荐方案">RECOMMENDED</span>
-        <h3 data-zh="Pro 云中继">Pro Cloud Relay</h3>
-        <div class="price"><span data-zh="¥19.9">$9</span> <b data-zh="/ 月 · 年付 ¥168">/ mo · $79 / yr</b></div>
-        <ul>
-          <li data-zh="最多绑定 3 台电脑，每台支持 4 部移动设备同时操控">Up to 3 PCs · 4 simultaneous mobile controllers</li>
-          <li data-zh="每月 20 GB 高速中继，支持广州 UDP 专线">20 GB/mo high-speed relay + Pro UDP TURN node</li>
-          <li data-zh="2K / 30fps 超清画质、100 MB 文件秒传与多屏切换">Crisp 2K/30fps H.264 · 100 MB transfer &amp; multi-monitor</li>
-          <li data-zh="扫码配对后可重复连接，支持换机解绑">Fixed QR one-tap approval · easy device rebind</li>
-        </ul>
-        <a class="btn" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Pro ↗">Ask about Pro on X ↗</a>
-      </article>
-      <article class="plan">
-        <span data-zh="多机工作室">ULTRA · STUDIO</span>
-        <h3 data-zh="Ultra 云中继">Ultra Cloud Relay</h3>
-        <div class="price"><span data-zh="¥49.9">$25</span> <b data-zh="/ 月 · 年付 ¥420">/ mo · $199 / yr</b></div>
-        <ul>
-          <li data-zh="最多绑定 10 台电脑，手机总控台一站式值守">Up to 10 PCs in one mobile console</li>
-          <li data-zh="每月 80 GB 官方高速中继流量 + 最高优先级 UDP 专线">80 GB/mo high-speed cloud relay + priority UDP TURN</li>
-          <li data-zh="适合电商多店、多维数据表批量处理与 AI 无人值守">Built for e-commerce, DataPools &amp; AI agents</li>
-          <li data-zh="支持 24 小时防休眠与一对一配置协助">24/7 keep-awake unattended mode &amp; direct support</li>
-        </ul>
-        <a class="btn light" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Ultra ↗">Ask about Ultra on X ↗</a>
-      </article>
-    </div>
-    <p class="plan-note" data-zh="官方安装包内置云中继。已有激活码？在 Windows 工作台打开「连接手机 → 输入卡密激活」，粘贴激活码即可。">Official builds include access to Runfold Cloud Relay. To activate your plan, paste your key under Connect phone → Activate key in Runfold for Windows.</p>
     <article id="custom">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="7" height="6" rx="1.5"/><rect x="14.5" y="15" width="7" height="6" rx="1.5"/><path d="M6 9v5a4 4 0 0 0 4 4h4.5M17.5 3v7M14 6.5h7"/></svg>
       <div>
         <h3 data-zh="私人流程定制">Custom workflow development</h3>
-        <p data-zh="例如，每天汇总多家店铺的订单，把差额发到手机审批。告诉我你用的软件和期望结果，我会和你确认流程及费用。">Need a daily report across stores with payment exceptions sent to your phone? Share your tools and a sample of the output you want. We’ll agree on the workflow and price together.</p>
+        <p data-zh="每天核对多店订单，把差额发到手机审批，或按月份自动归档发票。">Reconcile orders across stores, send discrepancies to your phone for approval, or file invoices by month.</p>
+        <p class="custom-steps" data-zh="提供脱敏样例 → 确认流程和报价 → 用样例验收">Share a redacted sample → Agree on steps and price → Test with the sample</p>
       </div>
       <a class="btn light" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer">
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-logo"/></svg>
@@ -348,7 +374,7 @@
       <article><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18h2"/></svg><h3 data-zh="Android 移动工作台">Runfold for Android</h3><p data-zh="查看任务、处理审批，或主动连接已授权的电脑。">Monitor runs, approve requests, or connect directly to a paired PC.</p>
         <a class="btn" data-os="android" href="https://github.com/Wiatt1706/runfold/releases/latest" data-zh="前往 GitHub 下载 ↗">Get it on GitHub ↗</a></article>
     </div>
-    <details id="release" hidden><summary data-zh="版本更新">Release notes</summary><p></p></details>
+    <details id="release" hidden><summary data-zh="查看本次更新内容">What’s new in this release</summary><p></p></details>
   </section>
   <section id="faq" class="wrap">
     <div class="support">
