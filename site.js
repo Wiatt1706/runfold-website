@@ -29,7 +29,11 @@ function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
   links.classList.toggle('open', open)
 }
-menu.onclick = () => setMenu(!links.classList.contains('open'))
+menu.onclick = event => {
+  const open = !links.classList.contains('open')
+  setMenu(open)
+  if (open && !event.detail) links.querySelector('a').focus()
+}
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false)
 })
@@ -49,19 +53,108 @@ if (zh) {
   document.querySelector('.tabs').setAttribute('aria-label', '产品体验')
 }
 
-// Offer the native package first on Android. Both packages remain under Download.
-if (/Android/i.test(navigator.userAgent)) {
-  const primary = document.querySelector('.intro [data-os]')
+const compact = matchMedia('(max-width: 740px)')
+const navMenu = matchMedia('(max-width: 1000px)')
+const utilities = document.querySelector('#utilities')
+const navAction = document.querySelector('.tools .btn')
+function placeUtilities() {
+  setMenu(false)
+  if (navMenu.matches) links.append(utilities)
+  else navAction.before(utilities)
+}
+placeUtilities()
+navMenu.addEventListener('change', placeUtilities)
+
+const connect = document.querySelector('#connect')
+const plans = document.querySelector('.plans')
+const planNote = document.querySelector('.plan-note')
+const planDetails = document.querySelector('#plan-details')
+const chapters = document.querySelector('#pools')
+const chapterDetails = document.querySelector('#chapter-details')
+function arrangeSections() {
+  if (compact.matches) {
+    planDetails.append(plans, planNote)
+    chapterDetails.append(chapters)
+  } else {
+    document.querySelector('#custom').before(plans, planNote)
+    chapterDetails.before(chapters)
+  }
+}
+arrangeSections()
+compact.addEventListener('change', arrangeSections)
+function revealSection() {
+  if (location.hash === '#connect') connect.open = true
+  if (location.hash === '#pools') chapterDetails.open = true
+}
+revealSection()
+window.addEventListener('hashchange', revealSection)
+
+const primary = document.querySelector('.intro [data-os]')
+const tryDemo = document.querySelector('#try')
+const mobileAction = document.querySelector('.mobile-copy .btn')
+const android = /Android/i.test(navigator.userAgent)
+const ios = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+  (/Mac/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+const otherPlatform = /Mac|Linux|CrOS/i.test(navigator.userAgent)
+const downloads = document.querySelector('.packages')
+const windowsLink = 'https://runfold.top/?lang=' + (zh ? 'zh' : 'en') + '#download'
+async function copyWindows(event) {
+  event.preventDefault()
+  const anchor = event.currentTarget
+  const feedback = document.querySelector('#copy-feedback')
+  const holder = anchor === primary ? document.querySelector('.actions') : anchor
+  holder.after(feedback)
+  feedback.hidden = false
+  try {
+    await navigator.clipboard.writeText(windowsLink)
+    feedback.textContent = zh ? '已复制下载页链接，请在 Windows 电脑上打开。' : 'Link copied. Open it on your Windows PC.'
+  } catch {
+    const input = document.createElement('input')
+    input.readOnly = true
+    input.value = windowsLink
+    feedback.textContent = zh ? '请手动复制下载页链接' : 'Copy this download link'
+    feedback.append(input)
+    input.focus()
+    input.select()
+  }
+}
+document.querySelector('#copy-link').onclick = copyWindows
+if (android) {
   primary.dataset.os = 'android'
-  primary.querySelector('span').textContent = zh ? '下载 Android 版' : 'Download for Android'
+  primary.querySelector('span').textContent = zh ? '下载 Android 版' : 'Get Android app'
   primary.querySelector('svg').innerHTML = '<path d="M9 1h2v10l4-4 1.4 1.4-6.4 6.4-6.4-6.4L5 7l4 4zM2 14h2v3h12v-3h2v5H2z"/>'
+  downloads.prepend(downloads.querySelector('[data-os="android"]').closest('article'))
+  mobileAction.dataset.os = 'android'
+  mobileAction.href = primary.href
+  mobileAction.querySelector('span').textContent = zh ? '下载 Android 版' : 'Get Android app'
+} else if (ios || otherPlatform) {
+  primary.before(tryDemo)
+  tryDemo.classList.remove('light')
+  primary.classList.add('light')
+  primary.removeAttribute('data-os')
+  primary.href = '#download'
+  primary.querySelector('svg').remove()
+  primary.querySelector('span').textContent = zh ? '查看支持平台' : 'Platforms'
+  navAction.querySelector('span').textContent = zh ? '支持平台' : 'Platforms'
+  if (ios) {
+    primary.href = windowsLink
+    primary.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 8V3H3V15H8"/></svg><span></span>'
+    primary.querySelector('span').textContent = zh ? '复制电脑版链接' : 'Copy PC link'
+    primary.onclick = copyWindows
+    for (const a of [navAction, mobileAction]) {
+      a.href = '#connect'
+      a.querySelector('span').textContent = zh ? '连接指南' : 'Connect'
+      a.onclick = () => { connect.open = true }
+    }
+    connect.open = true
+  }
 }
 
 const views = {
   studio: ['Describe a task, start recording, or open a saved workflow.', '描述一项任务、开始录制，或打开已有流程。'],
   chat: ['Review the steps generated by AI, then refine them in the editor.', '先确认 AI 生成的步骤，再到流程工坊调整细节。'],
   recorder: ['Record an order export, then press Esc to finish. You can pause or undo steps as you go.', '试着录一次订单导出。中途可以暂停或撤销，按 Esc 完成录制。'],
-  pool: ['A ¥20 coupon explains the difference on RF-102.', 'RF-102 少收的 20 元，已确认为优惠券抵扣。'],
+  pool: ['A ¥20 coupon explains the shortfall on RF-102. After mobile approval, the workflow checks the next order.', '第二笔少收 20 元。手机确认优惠券抵扣后，流程自动写回结果，继续核对下一笔。'],
   schedules: ['Check the next run, pause a schedule or run a workflow now.', '查看下次执行时间、暂停计划，或立即运行流程。'],
 }
 const buttons = [...document.querySelectorAll('.tabs button')]
@@ -72,33 +165,58 @@ const preview = document.querySelector('#preview')
 function screenshot(asset) {
   return './' + asset + (zh ? '-zh' : '') + (asset === 'recorder' ? '.png' : '.webp')
 }
+const examples = document.querySelector('#examples')
+const original = document.querySelector('#original')
+const titles = {
+  studio: ['Workspace', '我的工作台'],
+  chat: ['Extract an order total', '提取订单总额'],
+  recorder: ['Export orders', '录制订单导出'],
+  pool: ['Store orders', '门店订单对账'],
+  schedules: ['Next runs · Example', '下次执行 · 示例']
+}
+function loadPreview(img, src) {
+  if (img.getAttribute('src') === src) return
+  img.classList.add('loading')
+  img.onload = img.onerror = () => img.classList.remove('loading')
+  img.src = src
+}
 function show(view) {
   const demo = view === 'remote'
   const pool = view === 'pool'
+  const mini = compact.matches && !demo
   const description = demo ? '' : views[view][zh ? 1 : 0]
   buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)))
   stage.dataset.view = view
-  zoom.hidden = demo || pool
-  comparison.hidden = !pool
+  zoom.hidden = demo || pool || mini
+  comparison.hidden = !pool || mini
+  examples.hidden = !mini
   document.querySelector('#remote').hidden = !demo
-  document.querySelector('.caption a[href="#pools"]').hidden = !pool
+  document.querySelector('.caption a[href="#pools"]').hidden = !pool || mini
+  document.querySelector('#sample-play').hidden = !pool || !mini
   document.querySelector('.caption a[href="#mobile"]').hidden = !demo
   document.querySelector('#description').textContent = description
   if (demo) {
     document.querySelector('#desktop').src = screenshot('studio')
+  } else if (mini) {
+    document.querySelector('#example-title').textContent = titles[view][zh ? 1 : 0]
+    examples.querySelectorAll('[data-example]').forEach(el => { el.hidden = el.dataset.example !== view })
+    original.href = pool ? (zh ? './results-zh.jpg' : './results.jpg') : screenshot(view)
   } else if (pool) {
     comparison.querySelectorAll('img').forEach(img => {
-      if (img.src) return
       const before = img.dataset.asset === 'orders'
       if (zh) img.alt = before ? '导入的三笔门店订单，对账结果为空' : '第一笔和第三笔金额一致，第二笔 RF-102 的结果为优惠券抵扣'
-      img.closest('a').href = img.src = './' + img.dataset.asset + (zh ? '-zh' : '') + '.jpg'
+      const src = './' + img.dataset.asset + (zh ? '-zh' : '') + '.jpg'
+      img.closest('a').href = src
+      loadPreview(img, src)
     })
   } else {
-    zoom.href = preview.src = screenshot(view)
+    zoom.href = screenshot(view)
+    loadPreview(preview, screenshot(view))
     preview.alt = description
     zoom.setAttribute('aria-label', (zh ? '放大查看，' : 'Enlarge image. ') + description)
   }
 }
+compact.addEventListener('change', () => show(stage.dataset.view))
 buttons.forEach((button, index) => {
   button.onclick = () => show(button.dataset.view)
   button.onkeydown = event => {
@@ -111,7 +229,7 @@ buttons.forEach((button, index) => {
     nextButton.click()
   }
 })
-show('studio')
+show(compact.matches ? 'pool' : 'studio')
 
 // Keep the visitor's place when inspecting a high-resolution screenshot.
 const viewer = document.querySelector('#viewer')
@@ -122,24 +240,29 @@ function setZoom(large) {
   magnify.setAttribute('aria-pressed', String(large))
   magnify.textContent = large ? (zh ? '适应窗口' : 'Fit') : (zh ? '放大' : 'Zoom')
 }
-document.querySelectorAll('#zoom, #comparison a').forEach(link => {
+document.querySelectorAll('#zoom, #comparison a, #original').forEach(link => {
   link.onclick = event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     const img = link.querySelector('img')
     const full = scrollBox.querySelector('img')
-    full.src = img.src
-    full.alt = img.alt
-    viewer.querySelector('#image-title').textContent = link === zoom
-      ? document.querySelector('.tabs [aria-pressed=true] span').textContent
-      : link.querySelector('span').textContent
-    setZoom(false)
+    full.alt = img ? img.alt : document.querySelector('#description').textContent
+    viewer.querySelector('#image-title').textContent = link === original
+      ? document.querySelector('#example-title').textContent
+      : link === zoom ? document.querySelector('.tabs [aria-pressed=true] span').textContent : link.querySelector('span').textContent
+    const enlarged = link === original
+    loadPreview(full, link.href)
     viewer.showModal()
-    scrollBox.scrollTo(0, 0)
+    positionImage(enlarged)
+    if (!full.complete) {
+      full.addEventListener('load', () => {
+        if (viewer.open && full.src === link.href) positionImage(scrollBox.classList.contains('large'))
+      }, { once: true })
+    }
   }
 })
-magnify.onclick = () => {
-  const large = !scrollBox.classList.contains('large')
+magnify.onclick = () => positionImage(!scrollBox.classList.contains('large'))
+function positionImage(large) {
   setZoom(large)
   const center = (scrollBox.scrollWidth - scrollBox.clientWidth) / 2
   // In pool screenshots, start at the amount and result columns.
@@ -160,7 +283,10 @@ document.querySelectorAll('[data-film]').forEach(link => {
   link.onclick = event => {
     if (!film.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    if (!video.src || video.error) video.src = recording + '.mp4'
+    const vertical = matchMedia('(max-width: 740px) and (orientation: portrait)').matches
+    const src = (vertical ? recording.replace('reconcile-', 'portrait-') : recording) + '.mp4'
+    film.classList.toggle('portrait', vertical)
+    if (video.getAttribute('src') !== src || video.error) video.src = src
     film.showModal()
     video.currentTime = start
     video.play().catch(() => { /* Native controls allow manual playback. */ })
