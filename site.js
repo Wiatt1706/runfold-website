@@ -113,6 +113,8 @@ window.addEventListener('scroll', highlightSection, {passive:true})
 window.addEventListener('resize', highlightSection)
 window.addEventListener('load', highlightSection)
 function revealSection() {
+  // Preserve links to the former support section.
+  if (location.hash === '#custom') document.querySelector('#training').scrollIntoView()
   if (location.hash === '#connect') connect.open = true
   if (location.hash === '#pools') chapterDetails.open = true
 }
