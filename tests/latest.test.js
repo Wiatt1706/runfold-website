@@ -94,3 +94,144 @@ test('publishes Runfold installers from the renamed repository', async t => {
   assert.deepEqual(data.windows, windows)
   assert.equal(calls[0], 'https://github.com/Wiatt1706/runfold/releases/latest/download/latest.json')
 })
+
+const splitDesktopAsset = {
+  filename: 'Runfold-Setup-3.8.1.exe',
+  url: 'https://github.com/' + repo + '/releases/download/v3.8.1/Runfold-Setup-3.8.1.exe',
+  size_bytes: 182240429,
+  sha256: 'a'.repeat(64),
+}
+const splitMobileAsset = {
+  filename: 'Runfold-Mobile-3.8.2.apk',
+  url: 'https://github.com/' + repo + '/releases/download/mobile-v3.8.2/Runfold-Mobile-3.8.2.apk',
+  size_bytes: 27919948,
+  sha256: 'b'.repeat(64),
+}
+const splitManifest = {
+  schema: 2,
+  version: '3.8.1',
+  tag: 'v3.8.1',
+  released_at: '2026-12-28T11:57:32Z',
+  notes: '桌面更新说明\n\nDesktop notes',
+  mandatory: false,
+  desktop: {
+    version: '3.8.1',
+    tag: 'v3.8.1',
+    released_at: '2026-12-28T11:45:00Z',
+    notes: '桌面更新说明\n\nDesktop notes',
+    windows: splitDesktopAsset,
+  },
+  mobile: {
+    version: '3.8.2',
+    tag: 'mobile-v3.8.2',
+    released_at: '2026-12-28T11:57:32Z',
+    notes: '手机更新说明\n\nMobile notes',
+    android: splitMobileAsset,
+  },
+  windows: splitDesktopAsset,
+  android: splitMobileAsset,
+}
+
+test('serves a schema 2 split-track manifest with one upstream request', async t => {
+  const { data, calls } = await query(t, splitManifest)
+  assert.equal(data.ready, true)
+  assert.equal(data.schema, 2)
+  assert.equal(data.source, 'latest.json')
+  assert.equal(calls.length, 1)
+  assert.equal(data.version, '3.8.1')
+  assert.equal(data.tag, 'v3.8.1')
+  assert.deepEqual(data.windows, splitDesktopAsset)
+  assert.deepEqual(data.android, splitMobileAsset)
+  assert.equal(data.desktop.version, '3.8.1')
+  assert.equal(data.desktop.tag, 'v3.8.1')
+  assert.equal(data.desktop.release_page, 'https://github.com/' + repo + '/releases/tag/v3.8.1')
+  assert.deepEqual(data.desktop.windows, splitDesktopAsset)
+  assert.equal(data.mobile.version, '3.8.2')
+  assert.equal(data.mobile.tag, 'mobile-v3.8.2')
+  assert.equal(data.mobile.release_page, 'https://github.com/' + repo + '/releases/tag/mobile-v3.8.2')
+  assert.deepEqual(data.mobile.android, splitMobileAsset)
+  assert.equal(data.release_page, 'https://github.com/' + repo + '/releases')
+})
+
+test('enriches per-tag release notes for split-track commit titles', async t => {
+  const input = {
+    ...splitManifest,
+    desktop: { ...splitManifest.desktop, notes: 'chore(release): v3.8.1' },
+    mobile: { ...splitManifest.mobile, notes: 'chore(release): mobile-v3.8.2' },
+  }
+  const desktopRel = { tag_name: 'v3.8.1', body: 'Desktop release body' }
+  const mobileRel = { tag_name: 'mobile-v3.8.2', body: 'Mobile release body' }
+  const { data, calls } = await query(t, input, desktopRel, mobileRel)
+  assert.equal(data.ready, true)
+  assert.equal(data.desktop.notes, 'Desktop release body')
+  assert.equal(data.mobile.notes, 'Mobile release body')
+  assert.ok(calls.some(u => u.endsWith('/tags/v3.8.1')))
+  assert.ok(calls.some(u => u.endsWith('/tags/mobile-v3.8.2')))
+})
+
+test('falls back to GitHub releases list to assemble split desktop and mobile tracks', async t => {
+  const releases = [
+    {
+      tag_name: 'mobile-v3.8.2',
+      published_at: '2026-12-28T11:57:32Z',
+      body: 'Mobile 3.8.2 notes',
+      draft: false,
+      prerelease: false,
+      assets: [{
+        name: splitMobileAsset.filename,
+        size: splitMobileAsset.size_bytes,
+        digest: 'sha256:' + splitMobileAsset.sha256,
+        browser_download_url: splitMobileAsset.url,
+      }],
+    },
+    {
+      tag_name: 'v3.8.1',
+      published_at: '2026-12-28T11:45:00Z',
+      body: 'Desktop 3.8.1 notes',
+      draft: false,
+      prerelease: false,
+      assets: [{
+        name: splitDesktopAsset.filename,
+        size: splitDesktopAsset.size_bytes,
+        digest: 'sha256:' + splitDesktopAsset.sha256,
+        browser_download_url: splitDesktopAsset.url,
+      }],
+    },
+  ]
+  const { data, calls } = await query(t, null, releases)
+  assert.equal(data.ready, true)
+  assert.equal(data.source, 'github_api')
+  assert.ok(calls[1].endsWith('/releases?per_page=20'))
+  assert.equal(data.desktop.version, '3.8.1')
+  assert.deepEqual(data.desktop.windows, splitDesktopAsset)
+  assert.equal(data.mobile.version, '3.8.2')
+  assert.deepEqual(data.mobile.android, splitMobileAsset)
+})
+
+test('rejects a split manifest when an asset URL mismatches its track tag', async t => {
+  const badMobile = {
+    ...splitManifest,
+    mobile: {
+      ...splitManifest.mobile,
+      android: {
+        ...splitMobileAsset,
+        url: 'https://github.com/' + repo + '/releases/download/v3.8.1/Runfold-Mobile-3.8.2.apk',
+      },
+    },
+  }
+  const { data } = await query(t, badMobile, [])
+  assert.equal(data.ready, false)
+
+  const badDesktop = {
+    ...splitManifest,
+    desktop: {
+      ...splitManifest.desktop,
+      windows: {
+        ...splitDesktopAsset,
+        url: 'https://github.com/' + repo + '/releases/download/mobile-v3.8.2/Runfold-Setup-3.8.1.exe',
+      },
+    },
+  }
+  const { data: data2 } = await query(t, badDesktop, [])
+  assert.equal(data2.ready, false)
+})

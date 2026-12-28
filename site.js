@@ -415,29 +415,77 @@ async function syncRelease() {
   const response = await fetch('/api/latest', { signal: AbortSignal.timeout(9500) })
   if (!response.ok) return
   const data = await response.json()
-  if (!data.ready || !/^\d+\.\d+\.\d+$/.test(data.version)) return
-  const version = 'v' + data.version
-  document.querySelector('#source-code').href = 'https://github.com/Wiatt1706/runfold/tree/' + version
-  document.querySelectorAll('[data-version]').forEach(el => { el.textContent = version })
+  if (!data.ready) return
+  const repoBase = 'https://github.com/Wiatt1706/runfold'
+  const dlBase = repoBase + '/releases/download/'
+  const semver = /^\d+\.\d+\.\d+$/
+  const desktop = data.desktop?.version
+    ? data.desktop
+    : { version: data.version, tag: data.tag || ('v' + data.version), windows: data.windows, notes: data.notes, released_at: data.released_at }
+  const mobile = data.mobile?.version
+    ? data.mobile
+    : { version: data.version, tag: data.tag || ('v' + data.version), android: data.android, notes: data.notes, released_at: data.released_at }
+
+  const desktopTagOk = semver.test(desktop.version) && ['v' + desktop.version, 'desktop-v' + desktop.version].includes(desktop.tag)
+  const desktopAsset = desktop.windows
+  const desktopName = desktopAsset?.filename === 'AutoForge-Studio-Setup-' + desktop.version + '.exe'
+    ? 'AutoForge-Studio-Setup-' + desktop.version + '.exe'
+    : 'Runfold-Setup-' + desktop.version + '.exe'
+  const desktopValid = desktopTagOk && desktopAsset?.url === dlBase + desktop.tag + '/' + desktopName
+
+  const mobileTagOk = semver.test(mobile.version) && ['v' + mobile.version, 'mobile-v' + mobile.version].includes(mobile.tag)
+  const mobileAsset = mobile.android
+  const mobileName = 'Runfold-Mobile-' + mobile.version + '.apk'
+  const mobileValid = mobileTagOk && mobileAsset?.url === dlBase + mobile.tag + '/' + mobileName
+
+  if (!desktopValid && !mobileValid) return
+
+  const split = desktopValid && mobileValid && desktop.version !== mobile.version
+  const sourceTag = (android && mobileValid) ? mobile.tag : (desktopValid ? desktop.tag : mobile.tag)
+  const activeVersion = (android && mobileValid) ? 'v' + mobile.version : (desktopValid ? 'v' + desktop.version : 'v' + mobile.version)
+  document.querySelector('#source-code').href = repoBase + '/tree/' + sourceTag
+  document.querySelectorAll('[data-version]').forEach(el => { el.textContent = activeVersion })
+
   for (const button of document.querySelectorAll('[data-os]')) {
     const os = button.dataset.os
-    const asset = data[os]
-    const prefix = 'https://github.com/Wiatt1706/runfold/releases/download/' + version + '/'
-    const win = asset?.filename === 'AutoForge-Studio-Setup-' + data.version + '.exe' ? 'AutoForge-Studio-Setup-' : 'Runfold-Setup-'
-    const name = os === 'android' ? 'Runfold-Mobile-' + data.version + '.apk' : win + data.version + '.exe'
-    if (asset?.url !== prefix + name) continue
+    const ok = os === 'android' ? mobileValid : desktopValid
+    if (!ok) continue
+    const asset = os === 'android' ? mobileAsset : desktopAsset
+    const ver = os === 'android' ? mobile.version : desktop.version
     button.href = asset.url
     if (button.closest('.packages')) {
       const size = asset.size_bytes ? ' · ' + (asset.size_bytes / 1048576).toFixed(1) + ' MB' : ''
-      button.textContent = (zh ? '下载 ' : 'Download ') + (os === 'android' ? 'APK' : 'EXE') + size + ' ↓'
+      const label = os === 'android' ? (zh ? '下载 APK' : 'Download APK') : (zh ? '下载 EXE' : 'Download EXE')
+      button.textContent = label + (split ? ' · v' + ver : '') + size + ' ↓'
     }
   }
-  if (data.notes) {
-    const release = document.querySelector('#release')
-    const paragraphs = data.notes.trim().split(/\n\s*\n/)
+
+  const pickLang = raw => {
+    const text = String(raw || '').trim()
+    if (!text) return ''
+    const paragraphs = text.split(/\n\s*\n/)
     const local = paragraphs.filter(line => /[\u4e00-\u9fff]/.test(line) === zh)
-    release.querySelector('p').textContent = local.length && paragraphs.length > 1 ? local.join('\n\n') : data.notes
-    release.hidden = false
+    return local.length && paragraphs.length > 1 ? local.join('\n\n') : text
+  }
+  const release = document.querySelector('#release')
+  if (!split) {
+    const text = pickLang(desktop.notes || mobile.notes || data.notes)
+    if (text) {
+      release.querySelector('p').textContent = text
+      release.hidden = false
+    }
+  } else {
+    const blocks = []
+    const desktopBlock = desktop.notes ? `Windows v${desktop.version}\n${pickLang(desktop.notes)}` : ''
+    const mobileBlock = mobile.notes ? `Android v${mobile.version}\n${pickLang(mobile.notes)}` : ''
+    const mobileFirst = android || String(mobile.released_at || '') > String(desktop.released_at || '')
+    for (const block of mobileFirst ? [mobileBlock, desktopBlock] : [desktopBlock, mobileBlock]) {
+      if (block) blocks.push(block)
+    }
+    if (blocks.length) {
+      release.querySelector('p').textContent = blocks.join('\n\n')
+      release.hidden = false
+    }
   }
 }
 if (location.protocol === 'https:') syncRelease().catch(() => { /* Static links lead to the latest GitHub release. */ })
