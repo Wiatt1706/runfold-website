@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex">
   <title>Service terms and privacy · Runfold</title>
   <link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./legal.css">
@@ -11,18 +10,18 @@
 <body id="top">
   <header>
     <a href="./index.html?lang=en"><img alt="Runfold" src="./signature.svg" width="128" height="24"></a>
-    <span>Draft</span>
+    <a class="contents" href="#contents">Contents</a>
     <a href="./index.html?lang=en">Home</a>
     <a href="./legal.html" lang="zh-CN" id="switch">中文</a>
   </header>
   <main>
     <div class="intro">
-      <span>Draft · Not in effect　/　2026-12-28</span>
+      <span>Updated <time datetime="2026-12-28">2026-12-28</time></span>
       <h1>Service terms and privacy</h1>
-      <p>Review the rules for managed services, what to check before payment and the data your devices may send.</p>
+      <p>How to use Runfold, how relay billing works and what your devices may share.</p>
     </div>
     <div class="layout">
-      <nav aria-label="Contents"><a href="#terms">Service terms</a><a href="#billing">Relay billing and refunds</a><a href="#training">Product questions and training</a><a href="#privacy">Privacy and networking</a><a href="#license">Open source and branding</a><a href="#contact">Operator and contact</a></nav>
+      <nav id="contents" aria-label="Contents"><a href="#terms">Service terms</a><a href="#billing">Relay billing and refunds</a><a href="#training">Product questions and training</a><a href="#privacy">Privacy and networking</a><a href="#license">Open source and branding</a><a href="#contact">Operator and contact</a></nav>
       <article>
         <section id="terms">
           <h2>Service terms</h2>
@@ -40,13 +39,13 @@
         <section id="billing">
           <h2>Relay billing and refunds</h2>
           <h3>Before paying</h3>
-          <p><strong>This site does not take payments. X is for inquiries. Verify the business and payee, region, currency, total including taxes, service dates, devices, data limits, overages, support and refunds. Obtain a written order you can save and proof of payment. Stop if details are missing, a payee differs or remote access is requested for payment.</strong></p>
+          <p><strong>This site does not take payments. Verify the business and payee, region, currency, total including taxes, service dates, devices, data limits, overages, support and refunds. Obtain a written order you can save and proof of payment. Stop if details are missing, a payee differs or remote access is requested for payment.</strong></p>
           <p>Local use does not require a relay subscription. Payment covers managed relay allowances and agreed support. Model providers and carriers may charge separately. The monthly and yearly controls only change the price display. A monthly equivalent is the annual total divided by 12 and rounded. It is not a monthly charge.</p>
           <h3>Term and metering</h3>
           <p>A new key starts on first successful activation. Confirm the exact duration, expiry, rebinding, renewals and treatment of remaining days before payment. No automatic charge is authorized by these terms. Confirm fees separately for renewals or changes.</p>
           <p>The relay meters inbound, outbound and relayed media traffic by device. The current implementation resets usage by UTC calendar month, independently of activation. Direct video avoids media relay usage, but signaling and events may still be relayed. Reaching the allowance can reduce speed or quality. Specify node limits, units and restrictions in the order.</p>
           <h3>Cancellation, faults and refunds</h3>
-          <p>Report duplicate charges, non-delivery, failed activation, service discrepancies, early termination or disputed usage through the contact section. Give the order reference, date, problem and requested resolution. Redact unrelated details and never post a complete key.</p>
+          <p>For duplicate charges, missing service, failed activation, early termination or usage disputes, <a href="#contact">contact BoBoGe on X</a>. Start with the type of issue. Never post order numbers, keys, receipts or personal details publicly.</p>
           <p><strong>Applicable law and the valid order govern the value delivered, unused balance and refund. Remedies may include continued performance, correction, a refund or damages. Agree in writing on the refund route, timeline and breach remedies before payment. Provisioning or using a key does not automatically waive statutory rights.</strong></p>
         </section>
         <section id="training">
@@ -74,11 +73,11 @@
           <h4>Inquiries and orders</h4>
           <p>The studio may use your contact details, questions and messages to answer inquiries and arrange training. The provider may also process order details, payment evidence and activation records to deliver Cloud Relay, issue invoices and resolve disputes. Never post identity documents, real customer tables, full account details, keys or payment passwords.</p>
           <h3>International transfers and sensitive data</h3>
-          <p>The official build documentation lists signaling in Hong Kong and media relay in Guangzhou. Hosting, AI, notifications, downloads and social platforms may also involve international processing. Verify each recipient, location, contact, purpose, processing method, data categories and rights channel beforehand. Transfers, sensitive data and disclosures require applicable notices, assessments and separate consent where required.</p>
+          <p>The official relay, hosting, AI, push, download and social platforms may involve international processing. Applicable rules may require identifying recipients, contact details, purposes, processing methods, data categories and rights channels, conducting assessments and obtaining separate consent. Browsing or making an inquiry does not give that consent.</p>
           <p>Do not handle biometric identification data, financial accounts, medical information or minors’ data without lawful authority. Processing personal data of children under 14 requires guardian consent and special safeguards under applicable Chinese law.</p>
           <h3>Retention, stopping access and your rights</h3>
           <p>You manage local records. Device records and bindings should be retained only as needed for active connections, service and security review. Order records depend on performance, mandatory retention and dispute handling. Delete or anonymize data when its purpose or retention period ends. If retention is legally required or deletion is temporarily infeasible, restrict use to storage and protection. Uninstalling does not automatically remove server records.</p>
-          <p>End sessions, revoke pairings and disable optional permissions. To stop the app reconnecting, exit the workstation and background service fully and check network settings before restarting. Contact the provider to access, copy, correct, delete or restrict data, withdraw consent, ask for explanations or request review. Verification should be proportionate. Denials should explain reasons and remedies. Withdrawal does not affect earlier lawful processing.</p>
+          <p>End sessions, revoke pairings and disable optional permissions. To stop relay connections, fully exit the workstation and its background service. Check network settings before restarting. <a href="#contact">Contact BoBoGe on X</a> for access, copies, correction, deletion, restriction, withdrawal of consent or review. Identity checks should be proportionate. Withdrawal does not affect earlier lawful processing.</p>
         </section>
         <section id="license">
           <h2>Open source and branding</h2>
@@ -92,8 +91,7 @@
         </section>
         <section id="contact">
           <h2>Operator and contact</h2>
-          <p>Runfold is operated by an independent studio. BoBoGe is the contact for product questions and training. Ask on X for a private channel for service, refund, privacy or infringement requests. Start with the topic only. Never post personal details publicly or in GitHub Issues. For rights complaints, use a verified private channel to provide evidence, the relevant link and the remedy sought.</p>
-          <p><strong>Draft only. The operator’s legal name, applicable registrations, privacy channel, actual node recipients and retention periods still require verification. This draft does not authorize payment, activation or international data transfers.</strong></p>
+          <p>Runfold is operated by an independent studio. Contact BoBoGe on X for product questions, training, relay support, privacy requests or rights complaints. Start with the topic only. Keep personal details, credentials and business records private.</p>
           <p><a href="https://x.com/ShenBo00298668">X · @ShenBo00298668 ↗</a></p>
         </section>
       </article>

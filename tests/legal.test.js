@@ -47,3 +47,17 @@ test('product training and user-run workflows are consistent across languages', 
     assert.ok(training.includes('https://x.com/ShenBo00298668'))
   }
 })
+
+test('publish current bilingual notices with one public contact', () => {
+  const en = read('legal-en.html')
+  const zh = read('legal.html')
+  for (const page of [home, zh, en]) {
+    assert.doesNotMatch(page, /草稿|审阅稿|待核实|尚未生效|待定|draft only|not in effect|mailto:|runfold\/issues/i)
+    const profiles = [...page.matchAll(/href="(https:\/\/x.com\/[^"]+)"/g)].map(m => m[1])
+    assert.deepEqual([...new Set(profiles)], ['https://x.com/ShenBo00298668'])
+  }
+  const date = page => page.match(/<time datetime="([0-9-]+)">/)[1]
+  assert.equal(date(zh), date(en))
+  assert.match(zh, /配对手机之前/)
+  assert.match(en, /before a phone is paired/)
+})

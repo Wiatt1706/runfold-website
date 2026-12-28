@@ -100,10 +100,12 @@ planDetails.ontoggle = () => {
 const navItems = [...links.querySelectorAll('a[href^="#"]')].map(link => ({
   link, section: document.querySelector(link.hash),
 }))
+navItems.splice(-1, 0, { link: navAction, section: document.querySelector('#download') })
 navItems.reverse()
 let currentSection
 function highlightSection() {
-  const active = navItems.find(item => item.section.getBoundingClientRect().top <= 125)
+  const atEnd = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight
+  const active = atEnd ? navItems[0] : navItems.find(item => item.section.getBoundingClientRect().top <= 105)
   if (active === currentSection) return
   currentSection?.link.removeAttribute('aria-current')
   active?.link.setAttribute('aria-current', 'location')
