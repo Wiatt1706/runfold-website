@@ -21,3 +21,9 @@ Android 首选 APK，Windows 首选 EXE。iPhone 和 iPad 提供连接指南及�
 ## 开发与部署
 
 使用 Node.js 20 或更高版本运行 `node --test tests/latest.test.js`。直接打开 `index.html` 可预览静态内容。完整功能使用 Vercel 部署，框架选择 Other，根目录为仓库根目录，无需构建命令。推送到 main 后检查生产站点的两种语言及版本接口。
+
+## 协议审阅与发布
+
+`legal.html` 和 `legal-en.html` 是独立可打印的中英文审阅稿。同步维护章节锚点及标题。只读访问、源码下载或跳转 X 不作为同意证明。正式发布前核实经营者、联系和公示渠道、接收方清单、留存与删除机制、跨境合规及实际套餐规则。确认定稿后同步更新两页的版本、日期、审阅提示和索引设置，保留先前版本。客户端联网选择和订单签署需独立实现。
+
+运行 `node --test tests/latest.test.js tests/legal.test.js` 检查版本接口和静态协议入口。

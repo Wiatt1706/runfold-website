@@ -839,3 +839,22 @@ footer span {margin-right:auto}
   h1 em {-webkit-text-fill-color:currentColor}
   .tabs button[aria-pressed=true] {outline:2px solid Highlight}
 }
+
+/* Keep important notices alongside the action they concern. */
+.notice {font-size:14px;color:var(--muted);line-height:1.75}
+.notice a,.legal-link {color:var(--accent);white-space:nowrap;font-weight:550}
+.notice a:hover,.legal-link:hover {text-decoration:underline}
+.notice a+a {margin-inline-start:10px}
+.intro-notice {margin-top:13px;max-width:470px;font-size:13px}
+.billing-notice {margin-top:6px}
+.download-notice {margin:0 0 20px;max-width:940px}
+#download h2 {margin-bottom:16px}
+.legal-link {display:inline-block;margin-top:8px;font-size:14px}
+footer {flex-wrap:wrap;gap:12px 20px}
+@media(max-width:740px) {
+  .notice {font-size:13px}
+  .intro-notice {margin:10px auto 0;max-width:360px}
+  footer {gap:7px 16px}
+  footer a {padding:6px 0}
+  footer a:last-child {margin-left:0}
+}

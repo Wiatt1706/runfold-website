@@ -55,6 +55,10 @@
         <a class="btn light" href="./reconcile-en.mp4" id="try" data-film="0" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1.2"/></svg><span data-zh="看 25 秒实录">25s demo</span></a>
       </div>
       <div id="copy-feedback" role="status" hidden></div>
+      <div class="notice intro-notice">
+        <span data-zh="官方桌面版启动时可能连接云中继并同步运行事件。">The official desktop app may connect to the relay at startup and sync workflow events.</span>
+        <a href="./legal-en.html#privacy" data-zh="联网与隐私">Network &amp; privacy</a>
+      </div>
       <div class="benefits">
         <a href="#models"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span data-zh="自定义 AI 模型">Custom AI</span></a>
         <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2q4 3 9 3v6q0 7-9 11-9-4-9-11V5q5 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg><span data-zh="本地运行">Runs locally</span></span>
@@ -271,20 +275,25 @@
         <button aria-pressed="false" data-zh="年付">Yearly</button>
       </div>
     </div>
-    <p class="lead" data-zh="开源工作台包含本地运行、自定义 AI 模型和局域网直连。跨网使用官方云中继时，按电脑数量和流量选方案。">Local workflows, custom AI models and LAN access are free. Choose a Cloud Relay plan by PC count and monthly high-speed data.</p>
+    <p class="lead" data-zh="本地运行、接入自选模型和局域网直连免费。以下为官方云中继价格，第三方模型和流程定制另计。">Local use, model setup and LAN access are free. Relay prices exclude provider fees and custom work.</p>
+    <div class="notice billing-notice">
+      <span data-zh="X 仅供咨询。付款前请书面确认服务方、有效期、流量和退款规则。">X is for inquiries. Confirm the provider, term, data limits and refunds in writing before paying.</span>
+      <a href="./legal-en.html#billing" data-zh="计费与退款">Billing &amp; refunds</a>
+      <a href="./legal-en.html#terms" data-zh="服务协议">Service terms</a>
+    </div>
     <div class="quick-plans">
       <table aria-labelledby="price-title">
         <thead><tr><th><span class="wide" data-zh="官方云中继">Cloud Relay</span><span class="narrow" data-zh="云中继">Relay</span></th><th data-zh="免费版">Free</th><th>Pro <span class="recommended" data-zh="推荐">Popular</span></th><th>Ultra</th></tr></thead>
         <tbody>
           <tr class="amount monthly">
             <th scope="row" data-zh="月付">Monthly</th>
-            <td><strong data-zh="¥0">$0</strong> <small data-zh="永久免费">forever</small></td>
+            <td><strong data-zh="¥0">$0</strong> <small data-zh="免费">free</small></td>
             <td><strong data-zh="¥19.9">$9</strong> <small data-zh="/ 月">/ mo</small></td>
             <td><strong data-zh="¥49.9">$25</strong> <small data-zh="/ 月">/ mo</small></td>
           </tr>
           <tr class="amount yearly">
             <th scope="row" data-zh="年付">Yearly</th>
-            <td><strong data-zh="¥0">$0</strong> <small data-zh="永久免费">forever</small></td>
+            <td><strong data-zh="¥0">$0</strong> <small data-zh="免费">free</small></td>
             <td><strong data-zh="¥168">$79</strong> <small data-zh="/ 年">/ yr</small></td>
             <td><strong data-zh="¥420">$199</strong> <small data-zh="/ 年">/ yr</small></td>
           </tr>
@@ -307,7 +316,7 @@
             <h3 data-zh="开源工作台">Open-source app</h3>
             <ul>
               <li data-zh="本地录制、流程编排与定时执行">Local recording, editing and scheduling</li>
-              <li data-zh="局域网和 P2P 直连不限时长、不限流量">Unlimited LAN and direct P2P connections</li>
+              <li data-zh="局域网和 P2P 直连画面不计中继流量">Direct LAN and P2P video does not use relay data</li>
               <li data-zh="官方云中继可绑定 1 台电脑">1 PC on Runfold Cloud Relay</li>
               <li data-zh="每月 1 GB 高速中继，超额切换至省流模式">1 GB/mo high-speed relay, then data saver mode</li>
             </ul>
@@ -318,9 +327,9 @@
             <h3 data-zh="Pro 云中继">Pro Cloud Relay</h3>
             <ul>
               <li data-zh="最多绑定 3 台电脑，每台支持 4 部移动设备同时操控">Up to 3 PCs · 4 simultaneous mobile controllers</li>
-              <li data-zh="每月 20 GB 高速中继，支持广州 UDP 专线">20 GB/mo high-speed relay + Pro UDP TURN node</li>
-              <li data-zh="2K / 30fps 超清画质、100 MB 文件秒传与多屏切换">Crisp 2K/30fps H.264 · 100 MB transfer &amp; multi-monitor</li>
-              <li data-zh="扫码配对后可重复连接，支持换机解绑">Fixed QR one-tap approval · easy device rebind</li>
+              <li data-zh="每月 20 GB 高速中继，支持 UDP 转发">20 GB/mo high-speed relay with UDP forwarding</li>
+              <li data-zh="可选 2K / 30 fps，支持文件传输与多屏切换">2K/30 fps option, file transfers and multiple displays</li>
+              <li data-zh="扫码配对后可重复连接，支持换机解绑">Reconnect after pairing and unpair when switching devices</li>
             </ul>
             <a class="btn" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Pro ↗">Ask about Pro on X ↗</a>
           </article>
@@ -329,9 +338,9 @@
             <h3 data-zh="Ultra 云中继">Ultra Cloud Relay</h3>
             <ul>
               <li data-zh="最多绑定 10 台电脑，手机总控台一站式值守">Up to 10 PCs in one mobile console</li>
-              <li data-zh="每月 80 GB 官方高速中继流量 + 最高优先级 UDP 专线">80 GB/mo high-speed cloud relay + priority UDP TURN</li>
+              <li data-zh="每月 80 GB 高速中继，支持 UDP 转发">80 GB/mo high-speed relay with UDP forwarding</li>
               <li data-zh="适合电商多店、多维数据表批量处理与 AI 无人值守">Built for e-commerce, DataPools &amp; AI agents</li>
-              <li data-zh="支持 24 小时防休眠与一对一配置协助">24/7 keep-awake unattended mode &amp; direct support</li>
+              <li data-zh="支持防休眠和一对一配置协助">Keep-awake mode and individual setup help</li>
             </ul>
             <a class="btn light" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Ultra ↗">Ask about Ultra on X ↗</a>
           </article>
@@ -350,6 +359,7 @@
         <h3 data-zh="私人流程定制">Custom workflow development</h3>
         <p data-zh="每天核对多店订单，把差额发到手机审批，或按月份自动归档发票。">Reconcile orders across stores, send discrepancies to your phone for approval, or file invoices by month.</p>
         <p class="custom-steps" data-zh="提供脱敏样例 → 确认流程和报价 → 用样例验收">Share a redacted sample → Agree on steps and price → Test with the sample</p>
+        <a class="legal-link" href="./legal-en.html#custom" data-zh="交付、验收与成果归属 →">Deliverables, acceptance and IP →</a>
       </div>
       <a class="btn light" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer">
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-logo"/></svg>
@@ -359,6 +369,13 @@
   </section>
   <section id="download" class="wrap">
     <h2><span data-zh="下载 Runfold">Download Runfold</span> <small data-version></small></h2>
+    <div class="notice download-notice">
+      <span data-zh="桌面版配置中继后，启动时就可能发送设备信息和运行事件，包括日志。官方连接可能经过香港。">When a relay is configured, the desktop app may send device details and workflow events, including logs, from startup. Official connections may pass through Hong Kong.</span>
+      <a href="./legal-en.html#privacy" data-zh="隐私说明">Privacy</a>
+      <a href="./legal-en.html#terms" data-zh="服务协议">Terms</a>
+      <a href="./legal-en.html#license" data-zh="开源许可">License</a>
+      <a id="source-code" href="https://github.com/Wiatt1706/runfold/releases/latest" data-zh="对应源码 ↗">Source code ↗</a>
+    </div>
     <details id="connect">
       <summary data-zh="手机连接指南">Connect a phone</summary>
       <ol>
@@ -386,6 +403,7 @@
       </a>
     </div>
     <div>
+      <details><summary data-zh="本地运行会联网吗？">Does local execution use the network?</summary><p data-zh="流程在你的电脑上执行。官方桌面版可能在启动时就连接中继并同步设备信息、运行日志和审批事件，无需先配对手机。只选同一 Wi-Fi 不等于关闭中继。更新检查、在线模型和网页步骤也可能联网。">Workflows run on your computer. The desktop app may connect to the relay at startup and sync device details, logs and approval events before pairing. Choosing Wi-Fi alone does not turn off the relay. Updates, hosted models and web steps can also use the network.</p></details>
       <details><summary data-zh="项目开源，哪些服务需要付费？">What do I pay for if Runfold is open source?</summary><p data-zh="本地自动化和局域网手机直连免费。官方云中继提供免费额度，Pro 和 Ultra 可增加高速流量和可绑定的电脑数量。你也可以从源码运行并自建中继。如需我们为你编写流程，可联系作者确认定制费用。">Local automation and direct LAN access are free. Runfold Cloud Relay includes a free allowance. Pro and Ultra add high-speed data and more PCs. You can also build from source and host your own relay. Contact the author for custom workflow pricing.</p></details>
       <details><summary data-zh="必须配置 AI 吗？能用自己的模型吗？">Do I need AI? Can I use my own model?</summary><p data-zh="录制和手动编排无需 AI。想用对话生成流程，可在「设置 → AI 模型」接入自己的模型，包括本地 Ollama。第三方模型的 API 费用由服务商收取，与云中继套餐分开。">Recording and manual editing work without AI. For chat-based workflows, connect your own model under Settings → AI models, including local Ollama models. Any API fees from your model provider are separate from the relay plan.</p></details>
       <details><summary data-zh="批量处理时中断了，怎样避免重复提交？">How do I avoid duplicate submissions after an interruption?</summary><p data-zh="将数据池设为「一次性使用」，在「循环 → 遍历数据池」中开启「可靠消费」。流程会把已完成的行标为「已使用」。中断时，已开始但结果不确定的行会进入「待核对」。先检查外部系统，再选择「确认已完成」或「重新开放」。">Set the pool to Use once and enable Reliable consumption in the data pool loop. Completed rows are marked as consumed. If a run stops mid-row, that row is held for review. Check the external system before marking it complete or reopening it for another attempt.</p></details>
@@ -400,7 +418,11 @@
 <footer class="wrap">
   <a class="brand" href="#"><img alt="Runfold" src="./signature.svg" width="140" height="25"></a>
   <span>© 2026 Runfold</span>
-  <a href="#custom" data-zh="流程定制">Custom workflows</a>
+  <a href="./legal-en.html#terms" data-zh="服务协议">Terms</a>
+  <a href="./legal-en.html#privacy" data-zh="隐私说明">Privacy</a>
+  <a href="./legal-en.html#billing" data-zh="计费与退款">Billing</a>
+  <a href="./legal-en.html#license" data-zh="开源许可">License</a>
+  <a href="./legal-en.html#contact" data-zh="运营与联系">Contact</a>
   <a href="https://github.com/Wiatt1706/runfold/issues" data-zh="GitHub 反馈 ↗">GitHub Issues ↗</a>
   <a href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上联系 BoBoGe ↗">Contact BoBoGe on X ↗</a>
 </footer>

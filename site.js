@@ -4,6 +4,9 @@ const lang = new URLSearchParams(location.search).get('lang') || preference || n
 const zh = lang.toLowerCase().startsWith('zh')
 document.documentElement.lang = zh ? 'zh-CN' : 'en'
 if (zh) {
+  for (const link of document.querySelectorAll('a[href^="./legal-en.html#"]')) {
+    link.setAttribute('href', './legal.html' + link.hash)
+  }
   document.title = 'Runfold · 桌面与网页自动化'
   const description = document.querySelector('meta[name=description]')
   description.content = description.dataset.zh
@@ -410,6 +413,7 @@ async function syncRelease() {
   const data = await response.json()
   if (!data.ready || !/^\d+\.\d+\.\d+$/.test(data.version)) return
   const version = 'v' + data.version
+  document.querySelector('#source-code').href = 'https://github.com/Wiatt1706/runfold/tree/' + version
   document.querySelectorAll('[data-version]').forEach(el => { el.textContent = version })
   for (const button of document.querySelectorAll('[data-os]')) {
     const os = button.dataset.os

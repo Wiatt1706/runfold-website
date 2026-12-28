@@ -1,0 +1,48 @@
+* {box-sizing:border-box}
+:root {--ink:#0b1531;--blue:#1554ef;--line:#dce5f1;scroll-padding-top:76px}
+body {margin:auto;width:min(92%,1040px);font:16px/1.85 "Segoe UI","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;color:#364663;overflow-wrap:anywhere}
+a {color:var(--blue);text-decoration:none}
+a:hover {text-decoration:underline}
+a:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+header,footer,.links {display:flex;gap:20px;align-items:center;font-size:14px}
+header {position:sticky;top:0;z-index:2;background:white;height:74px;border-bottom:1px solid var(--line)}
+header span {margin-right:auto;color:#435679;background:#f0f5fc;border-radius:5px;font-size:12px;padding:2px 7px}
+header img {display:block}
+footer {padding:24px 0 36px;justify-content:space-between}
+.intro {padding:52px 0 36px}
+.intro span {color:var(--blue);font-weight:600;font-size:14px}
+h1,h2,h3,h4,strong {color:var(--ink);font-weight:650;line-height:1.35;text-wrap:pretty}
+h1 {font-size:clamp(27px,4vw,44px);letter-spacing:-.035em;margin:10px 0}
+h2 {font-size:25px;margin:0 0 18px}
+h3 {font-size:19px;margin:26px 0 10px}
+h4 {font-size:16px;margin:20px 0 5px}
+p {margin:0 0 14px}
+strong {display:block;font-size:15px;font-weight:550;line-height:1.85;background:#f1f6ff;border-left:3px solid var(--blue);padding:14px 18px}
+.layout {display:grid;grid-template-columns:24% minmax(0,1fr);gap:6%;border-top:1px solid var(--line)}
+nav {position:sticky;top:76px;align-self:start;display:grid;padding:26px 0;font-size:15px}
+nav a {padding:8px 12px;color:#475970;border-radius:8px}
+nav a[aria-current] {color:var(--blue);background:#eff5ff;font-weight:600}
+section {padding:32px 0 18px;border-bottom:1px solid var(--line)}
+.links {flex-wrap:wrap;gap:8px 18px}
+@media(max-width:780px) {
+  body {width:90%;font-size:15px}
+  header {height:62px;gap:9px;font-size:13px}
+  header img {width:92px}
+  .intro {padding:30px 0 10px}
+  .layout {display:block}
+  nav {position:static;grid-template-columns:1fr 1fr;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  nav a {padding:8px 0;font-size:14px;color:var(--blue)}
+  h2 {font-size:22px}
+  h3 {font-size:17px}
+  strong {padding:12px;font-size:14px}
+}
+@media print {
+  body {width:auto;font-size:11pt}
+  header {position:static}
+  header a:not(:first-child),nav,footer {display:none}
+  .layout {display:block}
+  .intro {padding:12px 0}
+  h2,h3,h4 {break-after:avoid}
+  p,strong {break-inside:avoid}
+  a[href^="https"]::after {content:" (" attr(href) ")"}
+}
