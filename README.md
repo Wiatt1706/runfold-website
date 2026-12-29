@@ -1,6 +1,6 @@
 # Runfold 官网
 
-[访问官网](https://runfold.top) · [主仓库](https://github.com/Wiatt1706/runfold) · [正式版本](https://github.com/Wiatt1706/runfold/releases/latest)
+[访问官网](https://runfold.top) · [官方发布仓](https://github.com/Wiatt1706/runfold-releases) · [正式版本](https://github.com/Wiatt1706/runfold-releases/releases/latest)
 
 页面支持中文和英文，可用 `?lang=zh`、`?lang=en` 切换。首页的「看 25 秒实录」播放 25 秒的门店订单对账演示。多维数据池区可按时间跳转到 CSV 导入、手机审批和结果写回。桌面和横屏播放 `reconcile-{zh,en}.mp4`，手机竖屏播放 `portrait-{zh,en}.mp4`。两种画幅沿用相同的章节时间，只在点击播放时加载对应视频。实录在本地使用示例订单和浏览器中的手机端，未经过跨网中继。
 
@@ -21,6 +21,12 @@ Android 首选 APK，Windows 首选 EXE。iPhone 和 iPad 提供连接指南及�
 ## 开发与部署
 
 使用 Node.js 20 或更高版本运行 `node --test tests/latest.test.js`。直接打开 `index.html` 可预览静态内容。完整功能使用 Vercel 部署，框架选择 Other，根目录为仓库根目录，无需构建命令。推送到 main 后检查生产站点的两种语言及版本接口。
+
+可通过以下可选 Vercel 环境变量实现零客户端发版迁移 CDN（默认指向公开纯产物仓 `Wiatt1706/runfold-releases`）：
+
+- `RELEASE_REPO`：覆盖默认 GitHub 纯产物仓库（如 `Wiatt1706/runfold-releases`）。
+- `RELEASE_CDN_ORIGIN`：允许的 HTTPS 对象存储/CDN 源站（如 `https://dl.runfold.top`），校验规则仍严格核对文件名、大小与 SHA-256。
+- `RELEASE_MANIFEST_URL`：可选的自定义 HTTPS 清单地址（如 `https://dl.runfold.top/latest.json`），优先于 GitHub Releases 读取。
 
 ## 服务范围
 

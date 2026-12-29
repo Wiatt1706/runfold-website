@@ -2,7 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const handler = require('../api/latest')
 
-const repo = 'Wiatt1706/runfold'
+const repo = 'Wiatt1706/runfold-releases'
 const prefix = 'https://github.com/' + repo + '/releases/download/v2.11.0/'
 function asset(filename) {
   return { filename, url: prefix + filename, size_bytes: 123, sha256: 'e'.repeat(64) }
@@ -92,7 +92,7 @@ test('publishes Runfold installers from the renamed repository', async t => {
   const { data, calls } = await query(t, { ...manifest, windows })
   assert.equal(data.ready, true)
   assert.deepEqual(data.windows, windows)
-  assert.equal(calls[0], 'https://github.com/Wiatt1706/runfold/releases/latest/download/latest.json')
+  assert.equal(calls[0], 'https://github.com/Wiatt1706/runfold-releases/releases/latest/download/latest.json')
 })
 
 const splitDesktopAsset = {
@@ -234,4 +234,70 @@ test('rejects a split manifest when an asset URL mismatches its track tag', asyn
   }
   const { data: data2 } = await query(t, badDesktop, [])
   assert.equal(data2.ready, false)
+})
+
+test('accepts configured HTTPS CDN origin and custom manifest URL while rejecting untrusted hosts', async t => {
+  const prevOrigin = process.env.RELEASE_CDN_ORIGIN
+  const prevManifest = process.env.RELEASE_MANIFEST_URL
+  process.env.RELEASE_CDN_ORIGIN = 'https://dl.runfold.top'
+  process.env.RELEASE_MANIFEST_URL = 'https://dl.runfold.top/latest.json'
+  try {
+    const cdnDesktop = {
+      ...splitDesktopAsset,
+      url: 'https://dl.runfold.top/v3.8.1/Runfold-Setup-3.8.1.exe',
+    }
+    const cdnMobile = {
+      ...splitMobileAsset,
+      url: 'https://dl.runfold.top/mobile-v3.8.2/Runfold-Mobile-3.8.2.apk',
+    }
+    const cdnManifest = {
+      ...splitManifest,
+      desktop: { ...splitManifest.desktop, windows: cdnDesktop },
+      mobile: { ...splitManifest.mobile, android: cdnMobile },
+      windows: cdnDesktop,
+      android: cdnMobile,
+    }
+    const { data, calls } = await query(t, cdnManifest)
+    assert.equal(data.ready, true)
+    assert.equal(calls[0], 'https://dl.runfold.top/latest.json')
+    assert.equal(data.windows.url, cdnDesktop.url)
+    assert.equal(data.android.url, cdnMobile.url)
+
+    const evilManifest = {
+      ...cdnManifest,
+      desktop: {
+        ...cdnManifest.desktop,
+        windows: { ...cdnDesktop, url: 'https://evil.example.com/v3.8.1/Runfold-Setup-3.8.1.exe' },
+      },
+    }
+    const { data: bad } = await query(t, evilManifest, null, [])
+    assert.equal(bad.ready, false)
+  } finally {
+    if (prevOrigin === undefined) delete process.env.RELEASE_CDN_ORIGIN
+    else process.env.RELEASE_CDN_ORIGIN = prevOrigin
+    if (prevManifest === undefined) delete process.env.RELEASE_MANIFEST_URL
+    else process.env.RELEASE_MANIFEST_URL = prevManifest
+  }
+})
+
+test('honors RELEASE_REPO environment override', async t => {
+  const prevRepo = process.env.RELEASE_REPO
+  process.env.RELEASE_REPO = 'example-org/runfold-dist'
+  try {
+    const customPrefix = 'https://github.com/example-org/runfold-dist/releases/download/v2.11.0/'
+    const customManifest = {
+      version: '2.11.0',
+      tag: 'v2.11.0',
+      notes: 'Custom repo\n\nRelease notes',
+      windows: { filename: 'Runfold-Setup-2.11.0.exe', url: customPrefix + 'Runfold-Setup-2.11.0.exe', size_bytes: 123, sha256: 'e'.repeat(64) },
+      android: { filename: 'Runfold-Mobile-2.11.0.apk', url: customPrefix + 'Runfold-Mobile-2.11.0.apk', size_bytes: 456, sha256: 'f'.repeat(64) },
+    }
+    const { data, calls } = await query(t, customManifest)
+    assert.equal(data.ready, true)
+    assert.equal(calls[0], 'https://github.com/example-org/runfold-dist/releases/latest/download/latest.json')
+    assert.equal(data.release_page, 'https://github.com/example-org/runfold-dist/releases/tag/v2.11.0')
+  } finally {
+    if (prevRepo === undefined) delete process.env.RELEASE_REPO
+    else process.env.RELEASE_REPO = prevRepo
+  }
 })

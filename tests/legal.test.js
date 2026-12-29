@@ -14,7 +14,7 @@ for (const name of ['legal.html', 'legal-en.html']) {
     for (const id of sections) assert.ok(page.includes('href="#' + id + '"'))
     const targets = [...home.matchAll(/href="\.\/legal-en\.html#([^"]+)"/g)].map(m => m[1])
     assert.deepEqual(new Set(targets), new Set(sections))
-    assert.match(page, /https:\/\/github.com\/Wiatt1706\/runfold\/blob\/main\/LICENSE/)
+    assert.match(page, /https:\/\/github\.com\/Wiatt1706\/runfold-releases\/releases/)
     assert.match(page, /https:\/\/x.com\/ShenBo00298668/)
   })
 }
@@ -29,7 +29,7 @@ test('provide prominent disclosures before payment inquiries and package links',
   assert.match(billing, /legal-en.html#terms/)
   assert.match(download, /legal-en.html#privacy/)
   assert.match(download, /legal-en.html#license/)
-  assert.match(download, /id="source-code"/)
+  assert.match(download, /id="release-history"/)
   assert.doesNotMatch(home, /永久免费|文件秒传|最高优先级/)
 })
 
@@ -60,4 +60,5 @@ test('publish current bilingual notices with one public contact', () => {
   assert.equal(date(zh), date(en))
   assert.match(zh, /配对手机之前/)
   assert.match(en, /before a phone is paired/)
+  assert.doesNotMatch(home + zh + en, /AGPL|github\.com\/Wiatt1706\/runfold(?![-])/i)
 })

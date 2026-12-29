@@ -416,8 +416,19 @@ async function syncRelease() {
   if (!response.ok) return
   const data = await response.json()
   if (!data.ready) return
-  const repoBase = 'https://github.com/Wiatt1706/runfold'
+  const repoBase = 'https://github.com/Wiatt1706/runfold-releases'
   const dlBase = repoBase + '/releases/download/'
+  const isTrustedDownloadUrl = (url, tag, filename) => {
+    if (url === dlBase + tag + '/' + filename) return true
+    try {
+      const parsed = new URL(url)
+      return parsed.protocol === 'https:' &&
+        (parsed.hostname === 'runfold.top' || parsed.hostname.endsWith('.runfold.top')) &&
+        parsed.pathname.endsWith('/' + tag + '/' + filename)
+    } catch {
+      return false
+    }
+  }
   const semver = /^\d+\.\d+\.\d+$/
   const desktop = data.desktop?.version
     ? data.desktop
@@ -431,19 +442,20 @@ async function syncRelease() {
   const desktopName = desktopAsset?.filename === 'AutoForge-Studio-Setup-' + desktop.version + '.exe'
     ? 'AutoForge-Studio-Setup-' + desktop.version + '.exe'
     : 'Runfold-Setup-' + desktop.version + '.exe'
-  const desktopValid = desktopTagOk && desktopAsset?.url === dlBase + desktop.tag + '/' + desktopName
+  const desktopValid = desktopTagOk && isTrustedDownloadUrl(desktopAsset?.url, desktop.tag, desktopName)
 
   const mobileTagOk = semver.test(mobile.version) && ['v' + mobile.version, 'mobile-v' + mobile.version].includes(mobile.tag)
   const mobileAsset = mobile.android
   const mobileName = 'Runfold-Mobile-' + mobile.version + '.apk'
-  const mobileValid = mobileTagOk && mobileAsset?.url === dlBase + mobile.tag + '/' + mobileName
+  const mobileValid = mobileTagOk && isTrustedDownloadUrl(mobileAsset?.url, mobile.tag, mobileName)
 
   if (!desktopValid && !mobileValid) return
 
   const split = desktopValid && mobileValid && desktop.version !== mobile.version
   const sourceTag = (android && mobileValid) ? mobile.tag : (desktopValid ? desktop.tag : mobile.tag)
   const activeVersion = (android && mobileValid) ? 'v' + mobile.version : (desktopValid ? 'v' + desktop.version : 'v' + mobile.version)
-  document.querySelector('#source-code').href = repoBase + '/tree/' + sourceTag
+  const releaseHistory = document.querySelector('#release-history')
+  if (releaseHistory) releaseHistory.href = repoBase + '/releases/tag/' + sourceTag
   document.querySelectorAll('[data-version]').forEach(el => { el.textContent = activeVersion })
 
   for (const button of document.querySelectorAll('[data-os]')) {

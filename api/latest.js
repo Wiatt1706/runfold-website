@@ -11,7 +11,11 @@ module.exports = async function handler(req, res) {
     return res.status(405).end()
   }
 
-  const repo = 'Wiatt1706/runfold'
+  const repo = (process.env.RELEASE_REPO || 'Wiatt1706/runfold-releases').trim()
+  const rawCdnOrigin = (process.env.RELEASE_CDN_ORIGIN || '').trim().replace(/\/+$/, '')
+  const cdnOrigin = rawCdnOrigin.startsWith('https://') ? rawCdnOrigin : ''
+  const rawManifestUrl = (process.env.RELEASE_MANIFEST_URL || '').trim()
+  const customManifestUrl = rawManifestUrl.startsWith('https://') ? rawManifestUrl : ''
   const cleanNotes = raw => {
     const t = String(raw || '').trim()
     // Never expose raw conventional git commit subjects like "fix(ci): ..." on public product surfaces
@@ -48,13 +52,20 @@ module.exports = async function handler(req, res) {
   const SEMVER = /^\d+\.\d+\.\d+$/
   const SHA256 = /^[0-9a-f]{64}$/i
   function validAsset(asset, tag, allowedFilenames) {
-    return Boolean(
+    if (!(
       asset && typeof asset === 'object' &&
       allowedFilenames.includes(asset.filename) &&
-      asset.url === downloads + '/download/' + tag + '/' + asset.filename &&
       Number.isSafeInteger(asset.size_bytes) && asset.size_bytes > 0 &&
       typeof asset.sha256 === 'string' && SHA256.test(asset.sha256)
-    )
+    )) return false
+    const expectedUrls = [downloads + '/download/' + tag + '/' + asset.filename]
+    if (cdnOrigin) {
+      expectedUrls.push(
+        cdnOrigin + '/' + tag + '/' + asset.filename,
+        cdnOrigin + '/download/' + tag + '/' + asset.filename,
+      )
+    }
+    return expectedUrls.includes(asset.url)
   }
   function validDesktopTrack(track) {
     return Boolean(
@@ -164,20 +175,23 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  try {
-    const manifest = await read(downloads + '/latest/download/latest.json')
-    const parsed = parseManifest(manifest)
-    if (parsed) {
-      if (parsed.desktop.tag === parsed.mobile.tag) {
-        await enrichNotes(parsed.desktop)
-        parsed.mobile.notes = parsed.desktop.notes
-      } else {
-        await Promise.all([enrichNotes(parsed.desktop), enrichNotes(parsed.mobile)])
+  const manifestUrls = [...new Set([customManifestUrl, downloads + '/latest/download/latest.json'].filter(Boolean))]
+  for (const manifestUrl of manifestUrls) {
+    try {
+      const manifest = await read(manifestUrl)
+      const parsed = parseManifest(manifest)
+      if (parsed) {
+        if (parsed.desktop.tag === parsed.mobile.tag) {
+          await enrichNotes(parsed.desktop)
+          parsed.mobile.notes = parsed.desktop.notes
+        } else {
+          await Promise.all([enrichNotes(parsed.desktop), enrichNotes(parsed.mobile)])
+        }
+        return publish(parsed, 'latest.json')
       }
-      return publish(parsed, 'latest.json')
+    } catch {
+      // Try next manifest URL or fall back to the release list.
     }
-  } catch {
-    // Reconstruct a complete manifest from the release list if the CDN is unavailable.
   }
 
   try {
