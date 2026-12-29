@@ -19,7 +19,7 @@
     <div class="links" id="links">
       <a href="#studio" data-zh="产品体验">Product</a>
       <a href="#workflows" data-zh="应用场景">Use cases</a>
-      <a href="#pricing" data-zh="服务与价格">Pricing</a>
+      <a href="#pricing" data-zh="版本与权益">Editions</a>
       <a href="#faq" data-zh="常见问题">FAQ</a>
     </div>
     <div class="tools">
@@ -177,7 +177,7 @@
           <span class="record-example" aria-hidden="true"><span data-zh="打开订单页">Open orders</span> → <span data-zh="点击导出">Click export</span> → <span data-zh="保存文件">Save file</span></span>
           <svg class="expand icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></svg>
         </a>
-        <noscript><style>#zoom,.tabs,.example-head,.caption,#period,#compare {display:none!important}#plan-details summary {display:flex!important}.quick-plans .amount {display:table-row!important}.showcase{display:block}</style><img src="./studio.webp" alt="Runfold"></noscript>
+        <noscript><style>#zoom,.tabs,.example-head,.caption,#compare {display:none!important}#plan-details summary {display:flex!important}.showcase{display:block}</style><img src="./studio.webp" alt="Runfold"></noscript>
         <div class="caption">
           <p id="description" aria-live="polite"></p>
           <a id="approval-play" href="./reconcile-en.mp4#t=9" data-film="9" aria-haspopup="dialog" data-zh="看手机审批 ↗" hidden>See mobile approval ↗</a>
@@ -262,21 +262,17 @@
     <div class="mobile-copy">
       <div class="eyebrow" data-zh="Runfold 移动工作台">RUNFOLD MOBILE</div>
       <h2 data-zh="离开电脑，也能接手。">Take over from your phone.</h2>
-      <p data-zh="扫码配对后，同一局域网内可以直接连接。出门在外，通过官方云中继查看任务进度、处理审批、暂停或继续流程。遇到登录弹窗，还能从手机打开远程桌面接手。">Pair your phone by scanning a QR code. Connect directly on the same network or use Runfold Cloud Relay when you’re away. Monitor runs, approve requests, pause or resume workflows and open the remote desktop to handle sign-in prompts.</p>
+      <p data-zh="在电脑端开通 Pro 后扫码配对，即可通过局域网或云中继查看任务进度、处理审批、暂停或继续流程。遇到登录弹窗，还能从手机打开远程桌面接手。">Activate Pro on Windows and scan the QR code to pair your phone. Monitor runs, approve requests, pause or resume workflows and open the remote desktop over LAN or Cloud Relay.</p>
       <a class="btn light" href="#download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2M11 18h2"/></svg><span data-zh="获取移动工作台">Get the mobile app</span></a>
     </div>
     <div class="device"><img id="companion" width="780" height="1360" loading="lazy" alt="Runfold mobile console"></div>
   </section>
   <section id="pricing" class="wrap">
-    <div class="eyebrow" data-zh="服务与价格">SERVICES &amp; PRICING</div>
+    <div class="eyebrow" data-zh="版本与权益">EDITIONS &amp; ACCESS</div>
     <div class="heading">
-      <h2 id="price-title"><span data-zh="本地自动化免费，">Free local automation. </span><span data-zh="云中继按需升级">Optional cloud relay.</span></h2>
-      <div class="switcher" id="period" role="group" aria-label="Billing period">
-        <button aria-pressed="true" data-zh="月付">Monthly</button>
-        <button aria-pressed="false" data-zh="年付">Yearly</button>
-      </div>
+      <h2 id="price-title"><span data-zh="本地自动化免费体验，">Free local studio. </span><span data-zh="Pro 解锁全套协同与流转">Pro unlocks full access.</span></h2>
     </div>
-    <p class="lead" data-zh="局域网直连免费。下表仅含官方云中继，第三方模型费用另计。">LAN access is free. Prices cover Cloud Relay only. Model fees are separate.</p>
+    <p class="lead" data-zh="基础体验版支持本机流程编排与运行。Pro 与 Ultra 方案不公开标价，开通与授权请私聊微信咨询。">The free edition covers local workflow building and runs. Pro and Ultra plans are quoted privately — reach out on WeChat to activate.</p>
     <div class="notice billing-notice">
       <span data-zh="付款前请书面确认期限、用量与退款规则。">Confirm the term, limits and refunds in writing before payment.</span>
       <a href="./legal-en.html#billing" data-zh="计费与退款">Billing &amp; refunds</a>
@@ -284,75 +280,82 @@
     </div>
     <div class="quick-plans">
       <table aria-labelledby="price-title">
-        <thead><tr><th><span class="wide" data-zh="官方云中继">Cloud Relay</span><span class="narrow" data-zh="云中继">Relay</span></th><th data-zh="免费版">Free</th><th>Pro <span class="recommended" data-zh="推荐">Recommended</span></th><th>Ultra</th></tr></thead>
+        <thead><tr><th><span class="wide" data-zh="版本对比">Editions</span><span class="narrow" data-zh="权益">Plan</span></th><th data-zh="基础版">Free</th><th>Pro <span class="recommended" data-zh="推荐">Recommended</span></th><th>Ultra</th></tr></thead>
         <tbody>
-          <tr class="amount monthly">
-            <th scope="row" data-zh="月付">Monthly</th>
-            <td><strong data-zh="¥0">$0</strong></td>
-            <td><strong data-zh="¥19.9">$9</strong> <small data-zh="/ 月">/ mo</small></td>
-            <td><strong data-zh="¥49.9">$25</strong> <small data-zh="/ 月">/ mo</small></td>
-          </tr>
-          <tr class="amount yearly">
-            <th scope="row" data-zh="年付">Yearly</th>
-            <td><strong data-zh="¥0">$0</strong></td>
-            <td><strong data-zh="¥168">$79</strong> <small data-zh="/ 年">/ yr</small></td>
-            <td><strong data-zh="¥420">$199</strong> <small data-zh="/ 年">/ yr</small></td>
-          </tr>
-          <tr class="wide"><th scope="row" data-zh="适用场景">Best for</th><td data-zh="个人偶尔远程审批">Occasional approvals</td><td data-zh="日常跨网办公">Everyday remote work</td><td data-zh="多店铺、多机值守">Multi-PC operations</td></tr>
-          <tr><th scope="row" data-zh="绑定电脑">PCs</th><td data-zh="1 台">1</td><td data-zh="3 台">3</td><td data-zh="10 台">10</td></tr>
-          <tr><th scope="row"><span class="wide" data-zh="每月高速中继流量">High-speed data/mo</span><span class="narrow" data-zh="高速流量/月">Data/mo</span></th><td>1 GB</td><td>20 GB</td><td>80 GB</td></tr>
+          <tr class="wide"><th scope="row" data-zh="适用场景">Best for</th><td data-zh="本机基础自动化">Local basics</td><td data-zh="单机全功能与手机协同">Full single-PC access</td><td data-zh="多机工作室协同值守">Multi-PC operations</td></tr>
+          <tr><th scope="row" data-zh="本机录制、AI 编排、数据池与定时">Local studio &amp; schedules</th><td data-zh="支持">Included</td><td data-zh="支持">Included</td><td data-zh="支持">Included</td></tr>
+          <tr><th scope="row" data-zh="设备配对与中控台">Pairing &amp; Device Console</th><td>—</td><td data-zh="1 台电脑">1 PC</td><td data-zh="最多 5 台电脑">Up to 5 PCs</td></tr>
+          <tr><th scope="row" data-zh="待我处理、审批与接管">Inbox &amp; remote takeover</th><td>—</td><td data-zh="支持">Included</td><td data-zh="支持">Included</td></tr>
+          <tr><th scope="row" data-zh="流程导入导出与整库备份">Import/export &amp; backup</th><td>—</td><td data-zh="支持">Included</td><td data-zh="支持">Included</td></tr>
+          <tr><th scope="row"><span class="wide" data-zh="每月高速云中继流量">High-speed relay/mo</span><span class="narrow" data-zh="高速流量/月">Data/mo</span></th><td>—</td><td>20 GB</td><td>80 GB</td></tr>
+          <tr><th scope="row" data-zh="获取方式">How to get</th><td data-zh="免费下载">Free download</td><td data-zh="微信私聊获取卡密">WeChat DM for key</td><td data-zh="微信私聊获取卡密">WeChat DM for key</td></tr>
         </tbody>
         <tfoot class="wide"><tr>
           <td><button type="button" id="compare" aria-expanded="false" aria-controls="plan-details" data-zh="展开各版权益 ＋">Compare features ＋</button></td>
           <td><a class="outline-link" href="#download" data-zh="免费下载 ↓">Download free ↓</a></td>
-          <td><a class="outline-link" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Pro ↗">Ask about Pro on X ↗</a></td>
-          <td><a class="outline-link" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Ultra ↗">Ask about Ultra on X ↗</a></td>
+          <td><a class="outline-link" href="#contact-wechat" data-zh="微信咨询开通 ↓">Get Pro via WeChat ↓</a></td>
+          <td><a class="outline-link" href="#contact-wechat" data-zh="微信咨询开通 ↓">Get Ultra via WeChat ↓</a></td>
         </tr></tfoot>
       </table>
       <details id="plan-details">
         <summary data-zh="对比套餐权益与激活方式">Compare plans and activation</summary>
         <div class="plans">
           <article class="plan">
-            <span data-zh="免费版">FREE</span>
+            <span data-zh="基础版">FREE</span>
             <h3 data-zh="免费本地工作台">Free local app</h3>
             <ul>
-              <li data-zh="本地录制、流程编排与定时执行">Local recording, editing and scheduling</li>
-              <li data-zh="局域网和 P2P 直连画面不计中继流量">Direct LAN and P2P video does not use relay data</li>
-              <li data-zh="官方云中继可绑定 1 台电脑">1 PC on Runfold Cloud Relay</li>
-              <li data-zh="每月 1 GB 高速中继，超额切换至省流模式">1 GB/mo high-speed relay, then data saver mode</li>
+              <li data-zh="本地流程录制、AI 对话编排与编辑">Local recording, AI chat and editing</li>
+              <li data-zh="多维数据池与定时任务本机运行">Local data pools and scheduled runs</li>
+              <li data-zh="脱敏诊断包可免费导出排查问题">Free sanitized diagnostics export</li>
+              <li data-zh="不含配对、中控、待我处理、导入导出与整库备份">Excludes pairing, Console, Inbox, import/export &amp; backup</li>
             </ul>
             <a class="btn light" href="#download" data-zh="免费下载 ↓">Download free ↓</a>
           </article>
           <article class="plan featured">
             <span data-zh="推荐方案">RECOMMENDED</span>
-            <h3 data-zh="Pro 云中继">Pro Cloud Relay</h3>
+            <h3 data-zh="Pro 完整版">Pro Full Edition</h3>
             <ul>
-              <li data-zh="最多绑定 3 台电脑">Pair up to 3 PCs</li>
-              <li data-zh="每月 20 GB 高速中继">20 GB/mo of high-speed relay data</li>
-              <li data-zh="支持文件传输与多屏切换">Transfer files and switch displays</li>
-              <li data-zh="扫码配对后可重复连接，支持换机解绑">Reconnect after pairing and unpair when switching devices</li>
+              <li data-zh="绑定 1 台电脑，解锁设备配对与远程互联">1 PC: unlocks pairing &amp; remote access</li>
+              <li data-zh="解锁设备中控台、待我处理与远程接管">Device Console, Inbox &amp; remote takeover</li>
+              <li data-zh="解锁流程导入导出 (.json / .rfsol) 与整库备份">Workflow import/export (.json / .rfsol) &amp; backup</li>
+              <li data-zh="每月 20 GB 高速中继流量，支持 72 小时离线宽限">20 GB/mo high-speed relay &amp; 72h offline grace</li>
             </ul>
-            <a class="btn" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Pro ↗">Ask about Pro on X ↗</a>
+            <a class="btn" href="#contact-wechat" data-zh="微信扫码获取卡密 ↓">Get key on WeChat ↓</a>
           </article>
           <article class="plan">
             <span data-zh="多机工作室">ULTRA · STUDIO</span>
-            <h3 data-zh="Ultra 云中继">Ultra Cloud Relay</h3>
+            <h3 data-zh="Ultra 多机版">Ultra Multi-PC</h3>
             <ul>
-              <li data-zh="最多绑定 10 台电脑，手机总控台一站式值守">Up to 10 PCs in one mobile console</li>
-              <li data-zh="每月 80 GB 高速中继">80 GB/mo of high-speed relay data</li>
-              <li data-zh="适合多门店批量处理订单">Process orders across stores</li>
-              <li data-zh="支持电脑防休眠">Keep the PC awake during use</li>
+              <li data-zh="包含 Pro 完整版全部功能权益">Includes everything in Pro</li>
+              <li data-zh="最多绑定 5 台电脑共享同一凭证">Up to 5 PCs on one passport</li>
+              <li data-zh="每月 80 GB 高速中继流量">80 GB/mo of high-speed relay data</li>
+              <li data-zh="适合多门店与多机协同值守">Built for multi-PC operations</li>
             </ul>
-            <a class="btn light" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询 Ultra ↗">Ask about Ultra on X ↗</a>
+            <a class="btn light" href="#contact-wechat" data-zh="微信扫码获取卡密 ↓">Get key on WeChat ↓</a>
           </article>
         </div>
-        <p class="plan-note" data-zh="官方安装包内置云中继。已有激活码？在 Windows 工作台打开「连接手机 → 输入卡密激活」，粘贴激活码即可。">Official builds include access to Runfold Cloud Relay. To activate your plan, paste your key under Connect phone → Activate key in Runfold for Windows.</p>
+        <p class="plan-note" data-zh="已有激活码？打开 Runfold 桌面版，在首次欢迎页或右上角「本机权益与 Pro」中粘贴卡密即可即刻生效。">Already have a key? Paste it directly on the welcome screen or under Entitlements &amp; Pro in Runfold for Windows.</p>
       </details>
     </div>
     <div class="plan-actions">
-      <p data-zh="免费版高速流量用完后，自动切换到省流模式。">The free plan switches to data saver mode after 1 GB.</p>
-      <a class="btn" href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="在 X 上咨询云中继 ↗">Ask about Cloud Relay on X ↗</a>
+      <p data-zh="Pro / Ultra 授权不公开标价，请微信扫码私聊确认方案与获取卡密。">Pro and Ultra plans are quoted privately. Scan WeChat to discuss options and get a key.</p>
+      <a class="btn" href="#contact-wechat" data-zh="微信扫码咨询 ↓">Contact on WeChat ↓</a>
     </div>
+    <article id="contact-wechat" class="wechat-contact">
+      <div class="wechat-copy">
+        <div class="wechat-eyebrow"><span class="wechat-dot" aria-hidden="true"></span><span data-zh="官方私聊渠道 · 1 对 1 开通与支持">Direct Contact · 1-on-1 Activation</span></div>
+        <h3 data-zh="微信扫码获取 Pro / Ultra 激活卡密">Scan on WeChat for Pro / Ultra Keys</h3>
+        <p data-zh="添加好友时请备注「Runfold」，说明你的设备数量与使用场景，即可获取对应授权方案、激活卡密或续期服务。海外用户也可在 X 上联系。">Add us on WeChat with the note "Runfold" and share your PC count and needs to receive a plan quote, key or renewal. International users may also reach us on X.</p>
+        <div class="wechat-meta">
+          <span data-zh="添加备注：Runfold">Note: Runfold</span>
+          <a href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer" data-zh="或联系 X · @ShenBo00298668 ↗">Or X · @ShenBo00298668 ↗</a>
+        </div>
+      </div>
+      <figure class="wechat-qr-box">
+        <img src="./wechat-qr.png" alt="Runfold 微信联系二维码" width="144" height="144" loading="lazy">
+        <figcaption data-zh="微信扫码 · 备注 Runfold">Scan on WeChat</figcaption>
+      </figure>
+    </article>
     <article id="training">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/></svg>
       <div>
@@ -395,21 +398,22 @@
   <section id="faq" class="wrap">
     <div class="support">
       <h2 data-zh="常见问题">Common questions</h2>
-      <p data-zh="还有问题？在 X 上联系 BoBoGe。">Questions? Ask BoBoGe on X.</p>
+      <p data-zh="需要获取卡密？请微信扫码私聊，或在 X 上联系 BoBoGe。">Need a key? Scan WeChat above or ask BoBoGe on X.</p>
+      <a href="#contact-wechat" data-zh="微信扫码获取卡密 ↑">Scan WeChat QR ↑</a>
       <a href="https://x.com/ShenBo00298668" target="_blank" rel="noopener noreferrer">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#x-logo"/></svg>
         @ShenBo00298668 ↗
       </a>
     </div>
     <div>
-      <details><summary data-zh="本地运行会联网吗？">Does local execution use the network?</summary><p data-zh="流程在你的电脑上执行。官方桌面版可能在启动时就连接中继并同步设备信息、运行日志和审批事件，无需先配对手机。只选同一 Wi-Fi 不等于关闭中继。更新检查、在线模型和网页步骤也可能联网。">Workflows run on your computer. The desktop app may connect to the relay at startup and sync device details, logs and approval events before pairing. Choosing Wi-Fi alone does not turn off the relay. Updates, hosted models and web steps can also use the network.</p></details>
-      <details><summary data-zh="本地版免费吗？哪些服务需要付费？">What is free, and what do I pay for?</summary><p data-zh="本地自动化和局域网手机直连免费。官方云中继提供免费额度，Pro 和 Ultra 可增加高速流量和可绑定的电脑数量。流程由你自行搭建和运行。">Local automation and direct LAN access are free. Runfold Cloud Relay includes a free allowance. Pro and Ultra add high-speed data and more PCs. You build and run your own workflows.</p></details>
+      <details><summary data-zh="本地运行会联网吗？">Does local execution use the network?</summary><p data-zh="流程在你的电脑上执行。开通 Pro 并连接云中继后，桌面版会同步设备信息、运行日志和审批事件。更新检查、在线模型和网页步骤也可能联网。">Workflows run on your computer. Once Pro is activated with Cloud Relay enabled, the desktop app syncs device details, logs and approval events. Updates, hosted models and web steps can also use the network.</p></details>
+      <details><summary data-zh="本地版免费吗？哪些服务需要付费？">What is free, and what do I pay for?</summary><p data-zh="本地流程录制、AI 编排、数据池与定时任务可免费体验。设备配对、设备中控、待我处理与远程接管、流程导入导出 (.json / .rfsol)、整库备份恢复与云中继流量需开通 Pro 或 Ultra，方案与报价请微信扫码私聊咨询。流程由你自行搭建和运行。">Local recording, AI editing, data pools and schedules are free to try. Device pairing, Device Console, Inbox &amp; takeover, workflow import/export (.json / .rfsol), full backup/restore and Cloud Relay require Pro or Ultra via private WeChat inquiry. You build and run your own workflows.</p></details>
       <details><summary data-zh="培训需要提供账号或电脑控制权吗？">Do I need to give account or device access for training?</summary><p data-zh="不需要。用示例就能学习录制、数据池和审批等功能。请只说明想学的功能，不要发送密码、配对码、密钥或真实订单。">No. Examples are enough to learn recording, data pools and approvals. Describe the feature you want to learn. Keep passwords, pairing codes, keys and real orders private.</p></details>
       <details><summary data-zh="必须配置 AI 吗？能用自己的模型吗？">Do I need AI? Can I use my own model?</summary><p data-zh="录制和手动编排无需 AI。想用对话生成流程，可在「设置 → AI 模型」接入自己的模型，包括本地 Ollama。第三方模型的 API 费用由服务商收取，与云中继套餐分开。">Recording and manual editing work without AI. For chat-based workflows, connect your own model under Settings → AI models, including local Ollama models. Any API fees from your model provider are separate from the relay plan.</p></details>
       <details><summary data-zh="批量处理时中断了，怎样避免重复提交？">How do I avoid duplicate submissions after an interruption?</summary><p data-zh="将数据池设为「一次性使用」，在「循环 → 遍历数据池」中开启「可靠消费」。流程会把已完成的行标为「已使用」。中断时，已开始但结果不确定的行会进入「待核对」。先检查外部系统，再选择「确认已完成」或「重新开放」。">Set the pool to Use once and enable Reliable consumption in the data pool loop. Completed rows are marked as consumed. If a run stops mid-row, that row is held for review. Check the external system before marking it complete or reopening it for another attempt.</p></details>
-      <details><summary data-zh="怎样从手机接管电脑？">How can I control my PC?</summary><p data-zh="在电脑上打开「连接手机」，用手机扫描二维码，再到电脑上同意连接。配对后可以在手机上打开远程桌面。你可以随时在电脑上断开连接或撤销授权。">Open Connect phone on your PC. Scan the QR code with your phone and approve the connection on your PC. Open the remote desktop from your paired phone. You can disconnect or revoke access from your PC at any time.</p></details>
-      <details><summary data-zh="手机用 4G 或 5G 能连接吗？">Can I connect over mobile data?</summary><p data-zh="可以。在官方安装版的「连接手机」中选择「云中继」，扫码配对后即可跨网处理审批和远程控制电脑。远程画面可以通过 P2P 直连，无法直连时由中继转发。免费版每月有 1 GB 高速中继流量，用完后切换到省流模式。">Yes. In an official build, choose Cloud Relay under Connect phone and scan the QR code to handle approvals and control your PC over mobile data. Desktop video can travel directly over P2P or through the relay if needed. The free plan includes 1 GB of high-speed relay data per month, then switches to data saver mode.</p></details>
-      <details><summary data-zh="免费版和 Pro 有什么区别？如何激活？">What does Pro add and how do I activate it?</summary><p data-zh="免费版可绑定 1 台电脑，包含本地自动化和手机远控。Pro 支持绑定 3 台电脑，每月高速中继流量增加至 20 GB。在电脑端「连接手机 → 输入卡密激活」中粘贴激活码，有效期从首次激活开始计算。">Free covers local automation and mobile control for one PC. Pro supports three PCs and increases high-speed relay data to 20 GB per month. Paste your key under Connect phone → Activate key. Your subscription starts on first activation.</p></details>
+      <details><summary data-zh="怎样从手机接管电脑？">How can I control my PC?</summary><p data-zh="在电脑端开通 Pro 后，打开「远程互联」，用手机扫描二维码并在电脑上同意连接。配对后即可在手机上查看进度、审批与打开远程桌面。">After activating Pro on your PC, open Remote access, scan the QR code with your phone and approve the pairing on your PC to monitor runs, approve requests and open the remote desktop.</p></details>
+      <details><summary data-zh="手机用 4G 或 5G 能连接吗？">Can I connect over mobile data?</summary><p data-zh="可以。手机 App 免费安装；在 Windows 电脑端开通 Pro 或 Ultra 后扫码配对，即可通过 P2P 或官方云中继跨网处理审批和远程控制电脑。Pro 含每月 20 GB 高速流量，Ultra 含每月 80 GB。">Yes. The mobile app is free to install. Activate Pro (20 GB/mo) or Ultra (80 GB/mo) on Windows and scan to connect over P2P or Cloud Relay on mobile data.</p></details>
+      <details><summary data-zh="免费版和 Pro 有什么区别？如何激活？">What does Pro add and how do I activate it?</summary><p data-zh="基础版仅含本机流程编排与运行。Pro 绑定 1 台电脑，解锁设备配对、设备中控、待我处理、导入导出 (.json / .rfsol)、整库备份及 20 GB 高速中继；Ultra 支持最多 5 台电脑共享 80 GB。微信扫码获取卡密后，在欢迎页或右上角「本机权益与 Pro」中粘贴即可生效。">Free covers local building and runs. Pro binds 1 PC and unlocks pairing, Device Console, Inbox &amp; takeover, import/export (.json / .rfsol), backup and 20 GB relay. Ultra supports up to 5 PCs with 80 GB. Scan WeChat for a key and paste it on the welcome screen or under Entitlements &amp; Pro.</p></details>
       <details><summary data-zh="能继续使用旧流程吗？">Can I keep my existing workflows?</summary><p data-zh="工作台沿用原数据目录。用相同 Windows 账户升级。升级前建议备份重要流程。">Use the same Windows account to keep the existing data directory. Back up important workflows before upgrading.</p></details>
       <details><summary data-zh="如何停止运行？">How do I stop a run?</summary><p data-zh="按默认急停键 F12，或在已连接的手机上点「急停」。">Press F12, the default stop key, or tap Stop on your connected phone.</p></details>
     </div>

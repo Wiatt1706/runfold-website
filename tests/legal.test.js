@@ -60,5 +60,6 @@ test('publish current bilingual notices with one public contact', () => {
   assert.equal(date(zh), date(en))
   assert.match(zh, /配对手机之前/)
   assert.match(en, /before a phone is paired/)
-  assert.doesNotMatch(home + zh + en, /AGPL|github\.com\/Wiatt1706\/runfold(?![-])/i)
+  assert.match(home, /wechat-qr\.png/)
+  assert.doesNotMatch(home + zh + en, /AGPL|github\.com\/Wiatt1706\/runfold(?![-])|¥19|¥59|¥168|¥420|\$9\b|\$25\b|\$79\b|\$199\b|1 GB|3 台|10 台/i)
 })

@@ -69,32 +69,19 @@ placeUtilities()
 navMenu.addEventListener('change', placeUtilities)
 
 const connect = document.querySelector('#connect')
-// Use the same plan rows on desktop and mobile. Only desktop switches periods.
-const prices = document.querySelector('.quick-plans')
 const planDetails = document.querySelector('#plan-details')
 const compare = document.querySelector('#compare')
-const period = document.querySelector('#period')
 const chapterDetails = document.querySelector('#chapter-details')
 function selectOption(group, selected) {
   group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === selected)))
 }
-period.querySelectorAll('button').forEach((button, index) => {
-  button.onclick = () => {
-    selectOption(period, button)
-    prices.classList.toggle('annual', index === 1)
+if (compare && planDetails) {
+  compare.onclick = () => { planDetails.open = !planDetails.open }
+  planDetails.ontoggle = () => {
+    compare.setAttribute('aria-expanded', String(planDetails.open))
+    compare.textContent = planDetails.open ? (zh ? '收起各版权益 −' : 'Hide features −')
+      : (zh ? '展开各版权益 ＋' : 'Compare features ＋')
   }
-})
-prices.querySelectorAll('.yearly td:not(:nth-child(2))').forEach(td => {
-  const total = Number(td.querySelector('strong').textContent.slice(1))
-  const monthly = Number((total / 12).toFixed(2))
-  td.querySelector('small').append(zh ? ' · 折合 ¥' + monthly + '/月' : ' · $' + monthly + '/mo')
-})
-if (zh) period.setAttribute('aria-label', '付费周期')
-compare.onclick = () => { planDetails.open = !planDetails.open }
-planDetails.ontoggle = () => {
-  compare.setAttribute('aria-expanded', String(planDetails.open))
-  compare.textContent = planDetails.open ? (zh ? '收起各版权益 −' : 'Hide features −')
-    : (zh ? '展开各版权益 ＋' : 'Compare features ＋')
 }
 
 const navItems = [...links.querySelectorAll('a[href^="#"]')].map(link => ({
